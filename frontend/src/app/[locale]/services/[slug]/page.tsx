@@ -76,7 +76,7 @@ export default async function LocalizedServicePage({
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <Link
-            href={`/${locale}/dashboard/services` as never}
+            href="/dashboard/services"
             className="rounded-xl bg-teal-700 px-5 py-3 text-center text-sm font-bold text-white"
           >
             Explore services
