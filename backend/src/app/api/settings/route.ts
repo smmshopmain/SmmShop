@@ -7,7 +7,20 @@ export async function GET() {
     await dbConnect();
     const settings = await getSettings();
     return ok({
-      ...settings,
+      appearance: settings.appearance,
+      pricing: settings.pricing,
+      deposits: settings.deposits,
+      provider: settings.provider,
+      support: settings.support,
+      developerCredit: settings.developerCredit,
+      siteFooter: settings.siteFooter,
+      referrals: settings.referrals,
+      seo: {
+        defaultTitle: settings.seo.defaultTitle,
+        defaultDescription: settings.seo.defaultDescription,
+        socialImageUrl: settings.seo.socialImageUrl,
+        indexPublicPages: settings.seo.indexPublicPages,
+      },
       brand: {
         name: settings.siteFooter.brandName,
         logoUrl: settings.siteFooter.brandLogoUrl,

@@ -6,15 +6,33 @@ import {
 } from "@/components/motion-settings-provider";
 import { CopyProtection } from "@/components/copy-protection";
 import { SitePopup } from "@/components/site-popup";
+import { serverApiJson } from "@/lib/server-api";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "SMM Panel | Social Growth, Simplified",
-    template: "%s | SMM Panel",
-  },
-  description: "Manage social media services, orders, wallet, and support from one modern reseller workspace.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  let seo: { defaultTitle?: string; defaultDescription?: string; socialImageUrl?: string; googleVerification?: string } = {};
+  try {
+    seo = await serverApiJson("/api/internal/seo-settings", {
+      headers: {
+        "x-seo-internal-secret":
+          process.env.SEO_INTERNAL_SECRET?.trim() ??
+          process.env.CRON_SECRET?.trim() ??
+          "",
+      },
+    });
+  } catch {
+    seo = {};
+  }
+  return {
+    title: {
+      default: seo.defaultTitle || "SMM Panel | Social Growth, Simplified",
+      template: "%s | SMM Panel",
+    },
+    description: seo.defaultDescription || "Manage social media services, orders, wallet, and support from one modern reseller workspace.",
+    verification: seo.googleVerification ? { google: seo.googleVerification } : undefined,
+    openGraph: seo.socialImageUrl ? { images: [{ url: seo.socialImageUrl }] } : undefined,
+  };
+}
 
 export default function RootLayout({
   children,

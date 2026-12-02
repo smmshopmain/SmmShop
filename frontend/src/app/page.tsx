@@ -9,6 +9,8 @@ import {
   Sparkles,
   WalletCards,
 } from "lucide-react";
+import { defaultLocale, type Locale } from "@/lib/i18n";
+import { getPublicMessage } from "@/lib/translations";
 
 const features = [
   {
@@ -33,7 +35,7 @@ const features = [
   },
 ];
 
-export default function Home() {
+export default function Home({ locale = defaultLocale }: { locale?: Locale } = {}) {
   return (
     <main className="auth-page public-landing page-enter min-h-screen overflow-hidden">
       <section className="landing-hero mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16 lg:px-10">
@@ -47,29 +49,29 @@ export default function Home() {
           </Link>
 
           <p className="landing-eyebrow inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-white/80 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-teal-800 shadow-sm">
-            <Sparkles className="size-3.5" /> Built for resellers
+            <Sparkles className="size-3.5" /> {getPublicMessage(locale, "eyebrow")}
           </p>
           <h1 className="landing-title mt-6 max-w-3xl text-5xl font-bold leading-[1.04] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
-            Social growth,
+            {getPublicMessage(locale, "titlePrimary")},
             <span className="block bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
-              made simpler.
+              {getPublicMessage(locale, "titleAccent")}
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            Run your services, orders, wallet, and customer support from one clear, professional workspace.
+            {getPublicMessage(locale, "description")}
           </p>
           <div className="landing-actions mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/register"
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-xl"
             >
-              Get started <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              {getPublicMessage(locale, "getStarted")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/login"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white"
             >
-              Sign in
+              {getPublicMessage(locale, "signIn")}
             </Link>
           </div>
 

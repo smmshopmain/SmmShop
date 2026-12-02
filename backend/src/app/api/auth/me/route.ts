@@ -8,8 +8,13 @@ import { normalizeRole } from "@/lib/roles";
 import { User } from "@/models";
 
 const schema = z.object({
-  name: z.string().trim().min(2).max(80),
-});
+  name: z.string().trim().min(2).max(80).optional(),
+  preferredLanguage: z.enum(["en", "hi", "es", "fr", "de", "ar", "pt", "ru", "zh", "ja", "id", "tr"]).optional(),
+  automaticLanguageDetection: z.boolean().optional(),
+}).refine(
+  (input) => input.name !== undefined || input.preferredLanguage !== undefined || input.automaticLanguageDetection !== undefined,
+  "Provide at least one profile setting",
+);
 
 export async function GET() {
   const user = await currentUser();
@@ -27,6 +32,8 @@ export async function GET() {
       walletBalance: 0,
       createdAt: null,
       lastLoginAt: null,
+      preferredLanguage: "en",
+      automaticLanguageDetection: true,
     });
   }
 
@@ -68,6 +75,8 @@ export async function GET() {
     createdAt: dbUser.createdAt ?? null,
     lastLoginAt: dbUser.lastLoginAt ?? null,
     loginHistory: dbUser.loginHistory ?? [],
+    preferredLanguage: dbUser.preferredLanguage ?? "en",
+    automaticLanguageDetection: dbUser.automaticLanguageDetection ?? true,
   });
 }
 
@@ -81,7 +90,11 @@ export async function PATCH(request: NextRequest) {
     const input = await parseBody(request, schema);
     const { auth, dbUser } = await requireUser();
 
-    dbUser.name = input.name;
+    if (input.name !== undefined) dbUser.name = input.name;
+    if (input.preferredLanguage !== undefined) dbUser.preferredLanguage = input.preferredLanguage;
+    if (input.automaticLanguageDetection !== undefined) {
+      dbUser.automaticLanguageDetection = input.automaticLanguageDetection;
+    }
     await dbUser.save();
 
     await setSessionCookie({
@@ -100,6 +113,8 @@ export async function PATCH(request: NextRequest) {
         email: dbUser.email,
         phone: dbUser.phone ?? "",
         role: auth.role,
+        preferredLanguage: dbUser.preferredLanguage ?? "en",
+        automaticLanguageDetection: dbUser.automaticLanguageDetection ?? true,
       },
     });
   } catch (error) {

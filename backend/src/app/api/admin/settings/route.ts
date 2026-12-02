@@ -15,7 +15,7 @@ import {
 } from "@/models";
 
 const schema = z.object({
-  key: z.enum(["api", "appearance", "pricing", "deposits", "provider", "auth", "email", "support", "referrals", "developerCredit", "siteFooter", "ai", "catalogSync"]),
+  key: z.enum(["api", "appearance", "pricing", "deposits", "provider", "auth", "email", "support", "referrals", "developerCredit", "siteFooter", "ai", "catalogSync", "seo"]),
   value: z.record(z.string(), z.unknown()),
 });
 
@@ -188,6 +188,29 @@ const catalogSyncSettingsSchema = z.object({
   dailyRefreshTime: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/, "Enter a valid daily time."),
 });
 
+const seoSettingsSchema = z.object({
+  defaultTitle: z.string().trim().min(1).max(70),
+  defaultDescription: z.string().trim().min(1).max(160),
+  socialImageUrl: z.string().trim().max(2048),
+  googleVerification: z.string().trim().max(200).refine(
+    (value) => value === "" || (/^[^\s<>"'&]+$/.test(value)),
+    "Enter only the content value from the Google meta tag, not the full HTML.",
+  ),
+  indexPublicPages: z.boolean(),
+}).superRefine((seo, context) => {
+  if (!seo.socialImageUrl) return;
+  try {
+    const url = new URL(seo.socialImageUrl);
+    if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+  } catch {
+    context.addIssue({
+      code: "custom",
+      path: ["socialImageUrl"],
+      message: "Social image must be a valid http or https URL.",
+    });
+  }
+});
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
@@ -282,6 +305,7 @@ function normalizeSettingsValue(key: string, value: Record<string, unknown>) {
   }
 
   if (key === "catalogSync") return catalogSyncSettingsSchema.parse(value);
+  if (key === "seo") return seoSettingsSchema.parse(value);
 
   if (key === "appearance") {
     const appearance = appearanceSchema.parse(value);
@@ -382,6 +406,11 @@ export async function PATCH(request: NextRequest) {
     }
     if (input.key === "deposits") {
       revalidatePath("/api/payment-details");
+    }
+    if (input.key === "seo") {
+      revalidatePath("/");
+      revalidatePath("/en");
+      revalidatePath("/en", "page");
     }
     return ok({ setting });
   } catch (error) {

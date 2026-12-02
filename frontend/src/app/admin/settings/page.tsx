@@ -7,6 +7,7 @@ import { AppShell } from "@/components/app-shell";
 import { AnimationControls } from "@/components/animation-controls";
 import { AIAssistantSettings } from "@/components/ai-assistant-settings";
 import { ApiManagementSettings } from "@/components/api-management-settings";
+import { DEFAULT_SEO_SETTINGS, SeoSettings, type SeoSettingsValue } from "@/components/seo-settings";
 import { DeveloperCreditSettings } from "@/components/developer-credit-settings";
 import { SiteFooterSettings } from "@/components/site-footer-settings";
 import {
@@ -70,6 +71,7 @@ type PlatformSettings = {
     actionMode: "preview_confirm" | "admin_direct" | "direct_all";
     keyConfigured: boolean;
   };
+  seo: SeoSettingsValue;
 };
 
 const DEFAULT_SETTINGS: PlatformSettings = {
@@ -117,6 +119,7 @@ const DEFAULT_SETTINGS: PlatformSettings = {
     minimumReferredWalletAddAmount: 0,
   },
   ai: { enabled: false, actionMode: "preview_confirm", keyConfigured: false },
+  seo: DEFAULT_SEO_SETTINGS,
 };
 
 export default function SettingsPage() {
@@ -144,6 +147,7 @@ export default function SettingsPage() {
             supportLinks: nextSettings.siteFooter?.supportLinks ?? DEFAULT_SITE_FOOTER.supportLinks,
           },
           ai: { ...DEFAULT_SETTINGS.ai, ...(nextSettings.ai ?? {}) },
+          seo: { ...DEFAULT_SEO_SETTINGS, ...(nextSettings.seo ?? {}) },
         });
         setLoadError("");
       })
@@ -177,6 +181,7 @@ export default function SettingsPage() {
           initialSettings={settings.appearance}
         />
       </div>
+      <SeoSettings initialSettings={settings.seo} />
       <div className="mb-4 px-4 lg:px-0">
         <ActionButton label="Backfill referral codes" endpoint="/api/admin/backfill-referrals" method="POST" confirmMessage="Assign referral codes to users missing them?" />
       </div>

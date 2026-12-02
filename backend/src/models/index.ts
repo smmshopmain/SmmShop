@@ -57,6 +57,8 @@ const UserSchema = new Schema(
     passwordChangeExpiresAt: Date,
     wishlistServices: [{ type: Schema.Types.ObjectId, ref: "Service" }],
     passwordChangeAttempts: { type: Number, default: 0 },
+    preferredLanguage: { type: String, enum: ["en", "hi", "es", "fr", "de", "ar", "pt", "ru", "zh", "ja", "id", "tr"], default: "en" },
+    automaticLanguageDetection: { type: Boolean, default: true },
   },
   { timestamps: true },
 );
@@ -801,6 +803,13 @@ export type PlatformSettings = {
     dailyRefreshEnabled: boolean;
     dailyRefreshTime: string;
   };
+  seo: {
+    defaultTitle: string;
+    defaultDescription: string;
+    socialImageUrl: string;
+    googleVerification: string;
+    indexPublicPages: boolean;
+  };
 };
 
 export type EmailManagementSettings = {
@@ -942,6 +951,13 @@ export async function getSettings() {
     },
     ai: { enabled: false, actionMode: "preview_confirm" },
     catalogSync: { dailyRefreshEnabled: true, dailyRefreshTime: "00:00" },
+    seo: {
+      defaultTitle: "SMM Panel | Social Growth, Simplified",
+      defaultDescription: "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
+      socialImageUrl: "",
+      googleVerification: "",
+      indexPublicPages: true,
+    },
   };
 
   for (const record of records as Array<{ key: string; value: unknown }>) {
@@ -1005,6 +1021,9 @@ export async function getSettings() {
     if (record.key === "ai") settings.ai = { ...settings.ai, ...(record.value as Partial<PlatformSettings["ai"]>) };
     if (record.key === "catalogSync") {
       settings.catalogSync = { ...settings.catalogSync, ...(record.value as Partial<PlatformSettings["catalogSync"]>) };
+    }
+    if (record.key === "seo") {
+      settings.seo = { ...settings.seo, ...(record.value as Partial<PlatformSettings["seo"]>) };
     }
   }
 

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { ShieldCheck, UserRound } from "lucide-react";
 import { ChangePasswordForm, ProfileSettingsForm } from "@/components/change-password-form";
 import { ContentLoading } from "@/components/content-loading";
 import { apiJson } from "@/lib/client-api";
 import { roleLabel, UserRole } from "@/lib/roles";
 import { LoginHistoryEntry, LoginHistoryList } from "@/components/login-history-list";
+import { localeNames, locales, type Locale } from "@/lib/i18n";
 
 type AccountProfile = {
   name: string;
@@ -19,6 +20,8 @@ type AccountProfile = {
   lastLoginAt: string;
   loginHistory: LoginHistoryEntry[];
   role: UserRole;
+  preferredLanguage: Locale;
+  automaticLanguageDetection: boolean;
 };
 
 export function AccountCenter() {
@@ -50,6 +53,8 @@ export function AccountCenter() {
           lastLoginAt: user.lastLoginAt ?? "",
           loginHistory: Array.isArray(user.loginHistory) ? user.loginHistory : [],
           role: user.role ?? "user",
+          preferredLanguage: user.preferredLanguage ?? "en",
+          automaticLanguageDetection: user.automaticLanguageDetection ?? true,
         });
       } catch {
         if (active) setLoadError("Unable to load account details. Check your connection and try again.");
@@ -117,6 +122,7 @@ export function AccountCenter() {
         <ProfileSettingsForm profile={profile} />
         <ChangePasswordForm />
       </div>
+      <LanguagePreferences profile={profile} onUpdate={setProfile} />
       <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-bold text-neutral-950">Recent login history</h2>
         <p className="mt-1 text-sm text-neutral-600">
@@ -125,6 +131,83 @@ export function AccountCenter() {
         <LoginHistoryList entries={profile.loginHistory} />
       </section>
     </>
+  );
+}
+
+function LanguagePreferences({
+  profile,
+  onUpdate,
+}: {
+  profile: AccountProfile;
+  onUpdate: Dispatch<SetStateAction<AccountProfile | null>>;
+}) {
+  const [preferredLanguage, setPreferredLanguage] = useState<Locale>(profile.preferredLanguage);
+  const [automaticLanguageDetection, setAutomaticLanguageDetection] = useState(profile.automaticLanguageDetection);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function savePreferences() {
+    setSaving(true);
+    setMessage("");
+    try {
+      const result = await apiJson("/api/auth/me", {
+        method: "PATCH",
+        body: JSON.stringify({ preferredLanguage, automaticLanguageDetection }),
+      });
+      if (!result?.ok) throw new Error(result?.message ?? "Unable to save language preference.");
+      document.cookie = `smm_locale=${preferredLanguage}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+      onUpdate((current) => current ? {
+        ...current,
+        preferredLanguage,
+        automaticLanguageDetection,
+      } : current);
+      setMessage("Language preference saved.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to save language preference.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <section className="mb-6 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
+      <h2 className="text-lg font-bold text-neutral-950">Language preferences</h2>
+      <p className="mt-1 text-sm text-neutral-600">Choose the language and detection behavior for this account.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,280px)_1fr] sm:items-end">
+        <label className="block">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-neutral-600">Preferred language</span>
+          <select
+            value={preferredLanguage}
+            onChange={(event) => setPreferredLanguage(event.target.value as Locale)}
+            className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm"
+          >
+            {locales.map((locale) => (
+              <option key={locale} value={locale}>{localeNames[locale]}</option>
+            ))}
+          </select>
+        </label>
+        <label className="flex min-h-11 items-center gap-3 text-sm font-semibold text-neutral-700">
+          <input
+            type="checkbox"
+            checked={automaticLanguageDetection}
+            onChange={(event) => setAutomaticLanguageDetection(event.target.checked)}
+            className="size-4"
+          />
+          Automatically detect language
+        </label>
+      </div>
+      <div className="mt-4 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={savePreferences}
+          disabled={saving}
+          className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+        >
+          {saving ? "Saving..." : "Save language preference"}
+        </button>
+        {message && <p className="text-sm text-neutral-600" role="status">{message}</p>}
+      </div>
+    </section>
   );
 }
 
