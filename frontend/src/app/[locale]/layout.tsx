@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguageSelector } from "@/components/language-selector";
 import { isLocale, locales, localeNames, publishedLocales, type Locale } from "@/lib/i18n";
-import { serverApiJson } from "@/lib/server-api";
+import { serverSeoSettings } from "@/lib/server-api";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://smmshop.vercel.app").replace(/\/+$/, "");
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -19,28 +21,16 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const canonical = `${siteUrl}/${locale}`;
-  let seo: { defaultTitle?: string; defaultDescription?: string; socialImageUrl?: string; googleVerification?: string; indexPublicPages?: boolean } = {};
-  try {
-    seo = await serverApiJson("/api/internal/seo-settings", {
-      headers: {
-        "x-seo-internal-secret":
-          process.env.SEO_INTERNAL_SECRET?.trim() ??
-          process.env.CRON_SECRET?.trim() ??
-          "",
-      },
-    }).catch(() => ({}));
-  } catch {
-    seo = {};
-  }
+  const seo = await serverSeoSettings();
   const published = publishedLocales.includes(locale);
-  const indexable = published && seo.indexPublicPages !== false;
+  const indexable = published && seo?.indexPublicPages !== false;
 
   return {
     title: {
-      default: seo.defaultTitle || "SMM Panel | Social Growth, Simplified",
+      default: seo?.defaultTitle || "SMM Panel | Social Growth, Simplified",
       template: "%s | SMM Panel",
     },
-    description: seo.defaultDescription || "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
+    description: seo?.defaultDescription || "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
     alternates: {
       canonical,
       languages: indexable
@@ -50,7 +40,7 @@ export async function generateMetadata({
     robots: indexable
       ? { index: true, follow: true }
       : { index: false, follow: false },
-    verification: seo.googleVerification ? { google: seo.googleVerification } : undefined,
+    verification: seo?.googleVerification ? { google: seo.googleVerification } : undefined,
     openGraph: {
       title: "SMM Shop",
       description: "Social growth and reseller services.",
@@ -58,7 +48,7 @@ export async function generateMetadata({
       siteName: "SMM Shop",
       locale,
       type: "website",
-      ...(seo.socialImageUrl ? { images: [{ url: seo.socialImageUrl }] } : {}),
+      ...(seo?.socialImageUrl ? { images: [{ url: seo.socialImageUrl }] } : {}),
     },
   };
 }

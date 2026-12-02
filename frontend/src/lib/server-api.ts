@@ -28,3 +28,51 @@ export async function serverApiJson(path: string, init?: RequestInit) {
   }
   return result;
 }
+
+export async function serverSeoSettings() {
+  const secret =
+    process.env.SEO_INTERNAL_SECRET?.trim() ||
+    process.env.CRON_SECRET?.trim();
+  if (!secret) {
+    console.error("SEO metadata unavailable: configure SEO_INTERNAL_SECRET on the frontend server.");
+    return null;
+  }
+
+  const base = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+  if (!base) {
+    console.error("SEO metadata unavailable: NEXT_PUBLIC_API_URL is not configured.");
+    return null;
+  }
+
+  try {
+    const response = await fetch(`${base}/api/internal/seo-settings`, {
+      headers: {
+        "x-seo-internal-secret": secret,
+      },
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`Internal SEO settings request failed (HTTP ${response.status}).`);
+
+    const result = await response.json();
+    if (
+      result?.ok !== true ||
+      !result.data ||
+      typeof result.data !== "object" ||
+      Array.isArray(result.data)
+    ) {
+      throw new Error("Internal SEO settings returned an invalid response.");
+    }
+
+    return result.data as {
+      defaultTitle?: string;
+      defaultDescription?: string;
+      socialImageUrl?: string;
+      googleVerification?: string;
+      indexPublicPages?: boolean;
+    };
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "Unknown server request error";
+    console.error(`SEO metadata unavailable: ${reason}`);
+    return null;
+  }
+}
