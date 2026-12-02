@@ -9,7 +9,8 @@ export function proxy(request: NextRequest) {
   }
 
   const cookieLocale = request.cookies.get("smm_locale")?.value;
-  if (cookieLocale && isLocale(cookieLocale)) {
+  const automaticLocale = request.cookies.get("smm_locale_auto")?.value === "1";
+  if (!automaticLocale && cookieLocale && isLocale(cookieLocale)) {
     const url = request.nextUrl.clone();
     url.pathname = `/${cookieLocale}`;
     return NextResponse.redirect(url);
@@ -20,6 +21,11 @@ export function proxy(request: NextRequest) {
   url.pathname = `/${locale === defaultLocale ? defaultLocale : locale}`;
   const response = NextResponse.redirect(url);
   response.cookies.set("smm_locale", locale, {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+  });
+  response.cookies.set("smm_locale_auto", "1", {
     path: "/",
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",

@@ -29,7 +29,8 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const requestHeaders = await headers();
   const cookieLocale = cookieStore.get("smm_locale")?.value;
-  const initialLocale = cookieLocale && isLocale(cookieLocale)
+  const automaticLocale = cookieStore.get("smm_locale_auto")?.value === "1";
+  const initialLocale = !automaticLocale && cookieLocale && isLocale(cookieLocale)
     ? cookieLocale
     : localeFromAcceptLanguage(requestHeaders.get("accept-language")) ?? defaultLocale;
 

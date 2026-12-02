@@ -23,8 +23,15 @@ function deviceLocale(): Locale {
   return getLocale(navigator.language);
 }
 
-function persistLocale(locale: Locale) {
+function readCookie(name: string) {
+  const cookie = document.cookie.split("; ").find((item) => item.startsWith(`${name}=`));
+  return cookie?.slice(name.length + 1) ?? "";
+}
+
+function persistLocale(locale: Locale, automatic: boolean, manual: boolean) {
   document.cookie = `smm_locale=${locale}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+  document.cookie = `smm_locale_auto=${automatic ? "1" : "0"}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+  document.cookie = `smm_locale_manual=${manual ? "1" : "0"}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
   document.documentElement.lang = locale;
   document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
 }
@@ -39,11 +46,13 @@ export function LanguageProvider({
   const [locale, setLocale] = useState(initialLocale);
   const [accountLanguageLoaded, setAccountLanguageLoaded] = useState(false);
   const userChangedLanguage = useRef(false);
+  const manualLocale = useRef(false);
 
   const applyLanguagePreference = useCallback((preferred: Locale, automatic: boolean) => {
     const nextLocale = automatic ? deviceLocale() : preferred;
+    manualLocale.current = !automatic;
     setLocale(nextLocale);
-    persistLocale(nextLocale);
+    persistLocale(nextLocale, automatic, !automatic);
   }, []);
 
   const changeLanguage = useCallback(async (nextLocale: Locale) => {
@@ -65,11 +74,16 @@ export function LanguageProvider({
     }
 
     setLocale(nextLocale);
-    persistLocale(nextLocale);
+    manualLocale.current = true;
+    persistLocale(nextLocale, false, true);
   }, []);
 
   useEffect(() => {
-    persistLocale(locale);
+    const localeMode = readCookie("smm_locale_auto");
+    const hasSavedLocale = Boolean(readCookie("smm_locale"));
+    manualLocale.current = readCookie("smm_locale_manual") === "1"
+      || (localeMode === "" && hasSavedLocale);
+    persistLocale(locale, localeMode === "1" && !manualLocale.current, manualLocale.current);
   }, [locale]);
 
   useEffect(() => {
@@ -89,25 +103,37 @@ export function LanguageProvider({
       if (active) setAccountLanguageLoaded(true);
       if (!isLocale(data.preferredLanguage) || userChangedLanguage.current) return;
 
-      const nextLocale = data.automaticLanguageDetection
-        ? deviceLocale()
+      const automatic = data.automaticLanguageDetection === true;
+      const savedLocale = readCookie("smm_locale");
+      const hasManualCookie = readCookie("smm_locale_manual") === "1";
+      const nextLocale = automatic
+        ? hasManualCookie && isLocale(savedLocale) ? savedLocale : deviceLocale()
         : data.preferredLanguage;
-      if (active) setLocale(nextLocale);
+      manualLocale.current = !automatic || hasManualCookie;
+      if (active) {
+        setLocale(nextLocale);
+        persistLocale(nextLocale, automatic && !hasManualCookie, manualLocale.current);
+      }
     }
 
-    const refreshAccountLanguage = () => {
+    const refreshAccountLanguage = (newSession = false) => {
       userChangedLanguage.current = false;
+      if (newSession) {
+        manualLocale.current = false;
+        document.cookie = "smm_locale_manual=; Path=/; Max-Age=0; SameSite=Lax";
+      }
       void loadAccountLanguage().catch((error: unknown) => {
         console.error("Unable to load the account language preference.", error);
       });
     };
 
     refreshAccountLanguage();
-    window.addEventListener("auth-state-changed", refreshAccountLanguage);
+    const handleAuthStateChanged = () => refreshAccountLanguage(true);
+    window.addEventListener("auth-state-changed", handleAuthStateChanged);
 
     return () => {
       active = false;
-      window.removeEventListener("auth-state-changed", refreshAccountLanguage);
+      window.removeEventListener("auth-state-changed", handleAuthStateChanged);
     };
   }, []);
 
