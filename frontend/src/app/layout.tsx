@@ -1,11 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import {
   DEFAULT_MOTION_SETTINGS,
   MotionSettingsProvider,
 } from "@/components/motion-settings-provider";
 import { CopyProtection } from "@/components/copy-protection";
+import { LanguageProvider } from "@/components/language-provider";
+import { LanguageSelector } from "@/components/language-selector";
 import { SitePopup } from "@/components/site-popup";
+import { defaultLocale, isLocale, localeFromAcceptLanguage } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,16 +20,23 @@ export const metadata: Metadata = {
   description: "Manage social media services, orders, wallet, and support from one modern reseller workspace.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const initialMotionSettings = DEFAULT_MOTION_SETTINGS;
+  const cookieStore = await cookies();
+  const requestHeaders = await headers();
+  const cookieLocale = cookieStore.get("smm_locale")?.value;
+  const initialLocale = cookieLocale && isLocale(cookieLocale)
+    ? cookieLocale
+    : localeFromAcceptLanguage(requestHeaders.get("accept-language")) ?? defaultLocale;
 
   return (
     <html
-      lang="en"
+      lang={initialLocale}
+      dir={initialLocale === "ar" ? "rtl" : "ltr"}
       className="h-full antialiased"
       data-scroll-behavior="smooth"
       data-design={initialMotionSettings.designPreset}
@@ -40,11 +51,14 @@ export default function RootLayout({
       } as React.CSSProperties}
     >
       <body className="min-h-full text-neutral-950">
-        <MotionSettingsProvider initialSettings={initialMotionSettings}>
-          <CopyProtection />
-          <React.Suspense fallback={null}>{children}</React.Suspense>
-          <SitePopup />
-        </MotionSettingsProvider>
+        <LanguageProvider initialLocale={initialLocale}>
+          <MotionSettingsProvider initialSettings={initialMotionSettings}>
+            <LanguageSelector />
+            <CopyProtection />
+            <React.Suspense fallback={null}>{children}</React.Suspense>
+            <SitePopup />
+          </MotionSettingsProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

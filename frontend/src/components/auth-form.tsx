@@ -155,6 +155,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
         return;
       }
+      window.dispatchEvent(new Event("auth-state-changed"));
       router.push((nextPath ?? defaultPath) as Route);
       router.refresh();
     } catch {
@@ -194,6 +195,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
         return;
       }
+      window.dispatchEvent(new Event("auth-state-changed"));
       router.push((nextPath ?? defaultPath) as Route);
       router.refresh();
     } catch {

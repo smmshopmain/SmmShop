@@ -1,39 +1,63 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { localeNames, locales, type Locale } from "@/lib/i18n";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useLanguage } from "@/components/language-provider";
+import { isLocale, localeNames, locales, type Locale } from "@/lib/i18n";
 
-export function LanguageSelector({ locale }: { locale: Locale }) {
+export function LanguageSelector() {
   const router = useRouter();
+  const pathname = usePathname();
+  const { locale, accountLanguageLoaded, changeLanguage } = useLanguage();
+  const [error, setError] = useState("");
+  const segments = (pathname ?? "/").split("/").filter(Boolean);
+  const routeLocale = segments[0] && isLocale(segments[0]) ? segments[0] : null;
+  const restPath = segments.slice(1).join("/");
+  const selectedLocale = routeLocale ?? locale;
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-  }, [locale]);
+    const activeLocale = routeLocale ?? locale;
+    document.documentElement.lang = activeLocale;
+    document.documentElement.dir = activeLocale === "ar" ? "rtl" : "ltr";
+    if (routeLocale && accountLanguageLoaded && routeLocale !== locale) {
+      const suffix = `${window.location.search}${window.location.hash}`;
+      router.replace(`/${locale}${restPath ? `/${restPath}` : ""}${suffix}`, { scroll: false });
+    }
+  }, [accountLanguageLoaded, locale, pathname, restPath, routeLocale, router]);
 
-  function changeLocale(nextLocale: Locale) {
-    document.cookie = `smm_locale=${nextLocale}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
-    const segments = window.location.pathname.split("/").filter(Boolean);
-    if (segments.length > 0 && locales.includes(segments[0] as Locale)) segments.shift();
-    router.push(`/${nextLocale}${segments.length ? `/${segments.join("/")}` : ""}`);
+  async function handleLocaleChange(nextLocale: Locale) {
+    setError("");
+    try {
+      await changeLanguage(nextLocale);
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "Unable to save the language preference.");
+      return;
+    }
+
+    if (routeLocale && !accountLanguageLoaded) {
+      const rest = segments.slice(1);
+      router.push(`/${nextLocale}${rest.length ? `/${rest.join("/")}` : ""}`);
+    }
   }
 
   return (
-    <label className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-3 py-2 text-xs font-bold text-slate-700 shadow-lg backdrop-blur">
-      <span className="sr-only">Language</span>
-      <select
-        aria-label="Language"
-        value={locale}
-        onChange={(event) => changeLocale(event.target.value as Locale)}
-        className="bg-transparent outline-none"
-      >
-        {locales.map((item) => (
-          <option key={item} value={item}>
-            {localeNames[item]}
-          </option>
-        ))}
-      </select>
-    </label>
+    <>
+      <label className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-3 py-2 text-xs font-bold text-slate-700 shadow-lg backdrop-blur">
+        <span className="sr-only">Language</span>
+        <select
+          aria-label="Language"
+          value={selectedLocale}
+          onChange={(event) => void handleLocaleChange(event.target.value as Locale)}
+          className="bg-transparent outline-none"
+        >
+          {locales.map((item) => (
+            <option key={item} value={item}>
+              {localeNames[item]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {error && <p className="fixed right-4 top-14 z-50 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white" role="alert">{error}</p>}
+    </>
   );
 }

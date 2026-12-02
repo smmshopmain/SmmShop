@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LanguageSelector } from "@/components/language-selector";
 import { isLocale, locales, localeNames, publishedLocales, type Locale } from "@/lib/i18n";
 import { serverSeoSettings } from "@/lib/server-api";
 
@@ -77,7 +76,6 @@ export default async function LocaleLayout({
           }),
         }}
       />
-      <LanguageSelector locale={locale} />
       {children}
     </>
   );

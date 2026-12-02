@@ -8,6 +8,7 @@ import { apiJson } from "@/lib/client-api";
 import { roleLabel, UserRole } from "@/lib/roles";
 import { LoginHistoryEntry, LoginHistoryList } from "@/components/login-history-list";
 import { localeNames, locales, type Locale } from "@/lib/i18n";
+import { useLanguage } from "@/components/language-provider";
 
 type AccountProfile = {
   name: string;
@@ -141,6 +142,7 @@ function LanguagePreferences({
   profile: AccountProfile;
   onUpdate: Dispatch<SetStateAction<AccountProfile | null>>;
 }) {
+  const { applyLanguagePreference } = useLanguage();
   const [preferredLanguage, setPreferredLanguage] = useState<Locale>(profile.preferredLanguage);
   const [automaticLanguageDetection, setAutomaticLanguageDetection] = useState(profile.automaticLanguageDetection);
   const [saving, setSaving] = useState(false);
@@ -155,7 +157,7 @@ function LanguagePreferences({
         body: JSON.stringify({ preferredLanguage, automaticLanguageDetection }),
       });
       if (!result?.ok) throw new Error(result?.message ?? "Unable to save language preference.");
-      document.cookie = `smm_locale=${preferredLanguage}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+      applyLanguagePreference(preferredLanguage, automaticLanguageDetection);
       onUpdate((current) => current ? {
         ...current,
         preferredLanguage,
