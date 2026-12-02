@@ -11,31 +11,21 @@ import {
 } from "lucide-react";
 import { defaultLocale, type Locale } from "@/lib/i18n";
 import { getPublicMessage } from "@/lib/translations";
-
-const features = [
-  {
-    icon: Layers3,
-    title: "A catalog that feels simple",
-    text: "Find the right service quickly with platform filters, categories, and search.",
-  },
-  {
-    icon: WalletCards,
-    title: "Wallet, without the guesswork",
-    text: "Keep deposits, available balance, and transaction history together.",
-  },
-  {
-    icon: BarChart3,
-    title: "Orders at a glance",
-    text: "Follow every order from processing through completion in one workspace.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Tools for your whole team",
-    text: "Manage services, pricing, users, and support from the admin console.",
-  },
-];
+import { getHomeMessage } from "@/lib/home-translations";
 
 export default function Home({ locale = defaultLocale }: { locale?: Locale } = {}) {
+  const features = [
+    { icon: Layers3, title: getHomeMessage(locale, "catalogTitle"), text: getHomeMessage(locale, "catalogText") },
+    { icon: WalletCards, title: getHomeMessage(locale, "walletTitle"), text: getHomeMessage(locale, "walletText") },
+    { icon: BarChart3, title: getHomeMessage(locale, "ordersTitle"), text: getHomeMessage(locale, "ordersText") },
+    { icon: ShieldCheck, title: getHomeMessage(locale, "teamTitle"), text: getHomeMessage(locale, "teamText") },
+  ];
+  const benefits = [
+    getHomeMessage(locale, "fastSearch"),
+    getHomeMessage(locale, "mobileDashboard"),
+    getHomeMessage(locale, "secureAccess"),
+  ];
+
   return (
     <main className="auth-page public-landing page-enter min-h-screen overflow-hidden">
       <section className="landing-hero mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16 lg:px-10">
@@ -76,7 +66,7 @@ export default function Home({ locale = defaultLocale }: { locale?: Locale } = {
           </div>
 
           <div className="landing-benefits mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600">
-            {["Fast service search", "Mobile-ready dashboard", "Secure account access"].map((item) => (
+            {benefits.map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-teal-700" />
                 {item}
@@ -92,8 +82,8 @@ export default function Home({ locale = defaultLocale }: { locale?: Locale } = {
             <div className="home-preview overflow-hidden rounded-[1.5rem] p-5 text-white sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium text-teal-100">Your workspace</p>
-                  <p className="mt-1 text-xl font-bold tracking-tight">Everything in sync</p>
+                  <p className="text-sm font-medium text-teal-100">{getHomeMessage(locale, "workspace")}</p>
+                  <p className="mt-1 text-xl font-bold tracking-tight">{getHomeMessage(locale, "synced")}</p>
                 </div>
                 <span className="glow-pulse grid size-10 place-items-center rounded-xl bg-white/10 text-teal-100">
                   <BarChart3 className="size-5" />
@@ -102,9 +92,9 @@ export default function Home({ locale = defaultLocale }: { locale?: Locale } = {
 
               <div className="mt-7 grid grid-cols-3 gap-2.5">
                 {[
-                  ["Wallet", "Rs. 0"],
-                  ["Orders", "0"],
-                  ["Active", "0"],
+                  [getHomeMessage(locale, "wallet"), "Rs. 0"],
+                  [getHomeMessage(locale, "orders"), "0"],
+                  [getHomeMessage(locale, "active"), "0"],
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.07] p-3 sm:p-4">
                     <p className="text-xs text-slate-300">{label}</p>
@@ -114,8 +104,8 @@ export default function Home({ locale = defaultLocale }: { locale?: Locale } = {
               </div>
               <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950/20 p-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-200">Recent activity</span>
-                  <span className="text-teal-200">View all</span>
+                  <span className="font-semibold text-slate-200">{getHomeMessage(locale, "recentActivity")}</span>
+                  <span className="text-teal-200">{getHomeMessage(locale, "viewAll")}</span>
                 </div>
                 <div className="mt-4 space-y-3">
                   {[0, 1].map((item) => (

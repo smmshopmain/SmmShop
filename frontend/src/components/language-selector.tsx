@@ -8,7 +8,7 @@ import { isLocale, localeNames, locales, type Locale } from "@/lib/i18n";
 export function LanguageSelector() {
   const router = useRouter();
   const pathname = usePathname();
-  const { locale, accountLanguageLoaded, changeLanguage } = useLanguage();
+  const { locale, accountLanguageLoaded, changeLanguage, syncLocaleFromRoute } = useLanguage();
   const [error, setError] = useState("");
   const segments = (pathname ?? "/").split("/").filter(Boolean);
   const routeLocale = segments[0] && isLocale(segments[0]) ? segments[0] : null;
@@ -22,8 +22,10 @@ export function LanguageSelector() {
     if (routeLocale && accountLanguageLoaded && routeLocale !== locale) {
       const suffix = `${window.location.search}${window.location.hash}`;
       router.replace(`/${locale}${restPath ? `/${restPath}` : ""}${suffix}`, { scroll: false });
+    } else if (routeLocale && !accountLanguageLoaded && routeLocale !== locale) {
+      syncLocaleFromRoute(routeLocale);
     }
-  }, [accountLanguageLoaded, locale, pathname, restPath, routeLocale, router]);
+  }, [accountLanguageLoaded, locale, pathname, restPath, routeLocale, router, syncLocaleFromRoute]);
 
   async function handleLocaleChange(nextLocale: Locale) {
     setError("");

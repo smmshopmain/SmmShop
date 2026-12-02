@@ -10,6 +10,7 @@ type LanguageContextValue = {
   accountLanguageLoaded: boolean;
   changeLanguage: (locale: Locale) => Promise<void>;
   applyLanguagePreference: (preferred: Locale, automatic: boolean) => void;
+  syncLocaleFromRoute: (locale: Locale) => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -53,6 +54,13 @@ export function LanguageProvider({
     manualLocale.current = !automatic;
     setLocale(nextLocale);
     persistLocale(nextLocale, automatic, !automatic);
+  }, []);
+
+  const syncLocaleFromRoute = useCallback((routeLocale: Locale) => {
+    const automatic = readCookie("smm_locale_auto") === "1";
+    manualLocale.current = false;
+    setLocale(routeLocale);
+    persistLocale(routeLocale, automatic, false);
   }, []);
 
   const changeLanguage = useCallback(async (nextLocale: Locale) => {
@@ -141,7 +149,7 @@ export function LanguageProvider({
   }, []);
 
   return (
-    <LanguageContext.Provider value={{ locale, accountLanguageLoaded, changeLanguage, applyLanguagePreference }}>
+    <LanguageContext.Provider value={{ locale, accountLanguageLoaded, changeLanguage, applyLanguagePreference, syncLocaleFromRoute }}>
       {children}
     </LanguageContext.Provider>
   );
