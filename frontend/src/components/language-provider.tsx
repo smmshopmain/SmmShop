@@ -3,25 +3,33 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { apiFetch } from "@/lib/client-api";
-import { defaultLocale, getLocale, isLocale, type Locale } from "@/lib/i18n";
+import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
 
 type LanguageContextValue = {
   locale: Locale;
   accountLanguageLoaded: boolean;
+  accountAuthenticated: boolean;
   changeLanguage: (locale: Locale) => Promise<void>;
   applyLanguagePreference: (preferred: Locale, automatic: boolean) => void;
   syncLocaleFromRoute: (locale: Locale) => void;
+};
+
+type AuthStateChangedDetail = {
+  authenticated?: boolean;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function deviceLocale(): Locale {
   if (typeof navigator === "undefined") return defaultLocale;
-  for (const language of navigator.languages) {
+  const languages = Array.isArray(navigator.languages) && navigator.languages.length > 0
+    ? navigator.languages
+    : navigator.language ? [navigator.language] : [];
+  for (const language of languages) {
     const locale = language.toLowerCase().split(/[-_]/)[0] ?? "";
     if (isLocale(locale)) return locale;
   }
-  return getLocale(navigator.language);
+  return defaultLocale;
 }
 
 function readCookie(name: string) {
@@ -46,6 +54,7 @@ export function LanguageProvider({
 }) {
   const [locale, setLocale] = useState(initialLocale);
   const [accountLanguageLoaded, setAccountLanguageLoaded] = useState(false);
+  const [accountAuthenticated, setAccountAuthenticated] = useState(false);
   const userChangedLanguage = useRef(false);
   const manualLocale = useRef(false);
 
@@ -78,6 +87,7 @@ export function LanguageProvider({
       if (!response.ok || result?.ok !== true) {
         if (response.status === 401 || response.status === 403 || result?.message === "Unauthorized") {
           setAccountLanguageLoaded(false);
+          setAccountAuthenticated(false);
         } else {
           throw new Error(result?.message ?? "Unable to save the language preference.");
         }
@@ -103,7 +113,10 @@ export function LanguageProvider({
     async function loadAccountLanguage() {
       const response = await apiFetch("/api/auth/me", { cache: "no-store" });
       if (response.status === 401) {
-        if (active) setAccountLanguageLoaded(false);
+        if (active) {
+          setAccountLanguageLoaded(false);
+          setAccountAuthenticated(false);
+        }
         return;
       }
       if (!response.ok) throw new Error(`Unable to load account language (HTTP ${response.status}).`);
@@ -111,7 +124,10 @@ export function LanguageProvider({
       const result = await response.json();
       if (result?.ok !== true) throw new Error(result?.message ?? "Unable to load account language.");
       const data = result.data ?? result;
-      if (active) setAccountLanguageLoaded(true);
+      if (active) {
+        setAccountLanguageLoaded(true);
+        setAccountAuthenticated(true);
+      }
       if (!isLocale(data.preferredLanguage) || userChangedLanguage.current) return;
 
       const automatic = data.automaticLanguageDetection === true;
@@ -139,7 +155,14 @@ export function LanguageProvider({
     };
 
     refreshAccountLanguage();
-    const handleAuthStateChanged = () => refreshAccountLanguage(true);
+    const handleAuthStateChanged = (event: Event) => {
+      const detail = (event as CustomEvent<AuthStateChangedDetail>).detail;
+      if (typeof detail?.authenticated === "boolean") {
+        setAccountAuthenticated(detail.authenticated);
+      }
+      setAccountLanguageLoaded(false);
+      refreshAccountLanguage(true);
+    };
     window.addEventListener("auth-state-changed", handleAuthStateChanged);
 
     return () => {
@@ -149,7 +172,7 @@ export function LanguageProvider({
   }, []);
 
   return (
-    <LanguageContext.Provider value={{ locale, accountLanguageLoaded, changeLanguage, applyLanguagePreference, syncLocaleFromRoute }}>
+    <LanguageContext.Provider value={{ locale, accountLanguageLoaded, accountAuthenticated, changeLanguage, applyLanguagePreference, syncLocaleFromRoute }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -155,7 +155,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
         return;
       }
-      window.dispatchEvent(new Event("auth-state-changed"));
+      window.dispatchEvent(new CustomEvent("auth-state-changed", { detail: { authenticated: true } }));
       router.push((nextPath ?? defaultPath) as Route);
       router.refresh();
     } catch {
@@ -195,7 +195,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
         return;
       }
-      window.dispatchEvent(new Event("auth-state-changed"));
+      window.dispatchEvent(new CustomEvent("auth-state-changed", { detail: { authenticated: true } }));
       router.push((nextPath ?? defaultPath) as Route);
       router.refresh();
     } catch {

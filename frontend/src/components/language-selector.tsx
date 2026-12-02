@@ -8,12 +8,13 @@ import { isLocale, localeNames, locales, type Locale } from "@/lib/i18n";
 export function LanguageSelector() {
   const router = useRouter();
   const pathname = usePathname();
-  const { locale, accountLanguageLoaded, changeLanguage, syncLocaleFromRoute } = useLanguage();
+  const { locale, accountLanguageLoaded, accountAuthenticated, changeLanguage, syncLocaleFromRoute } = useLanguage();
   const [error, setError] = useState("");
   const segments = (pathname ?? "/").split("/").filter(Boolean);
   const routeLocale = segments[0] && isLocale(segments[0]) ? segments[0] : null;
   const restPath = segments.slice(1).join("/");
   const selectedLocale = routeLocale ?? locale;
+  const isAccountRoute = pathname?.startsWith("/dashboard") || pathname?.startsWith("/admin");
 
   useEffect(() => {
     const activeLocale = routeLocale ?? locale;
@@ -41,6 +42,8 @@ export function LanguageSelector() {
       router.push(`/${nextLocale}${rest.length ? `/${rest.join("/")}` : ""}`);
     }
   }
+
+  if (accountAuthenticated || accountLanguageLoaded || isAccountRoute) return null;
 
   return (
     <>

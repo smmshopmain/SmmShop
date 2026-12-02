@@ -321,7 +321,7 @@ export function AppShell({ children, footer }: { children: React.ReactNode; foot
     } catch {
       // ignore failure and still redirect to login
     }
-    window.dispatchEvent(new Event("auth-state-changed"));
+    window.dispatchEvent(new CustomEvent("auth-state-changed", { detail: { authenticated: false } }));
     router.push("/login");
   }
 
