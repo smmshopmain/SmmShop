@@ -57,26 +57,29 @@ export function LanguageProvider({
 
   const changeLanguage = useCallback(async (nextLocale: Locale) => {
     userChangedLanguage.current = true;
-    const response = await apiFetch("/api/auth/me", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        preferredLanguage: nextLocale,
-        automaticLanguageDetection: false,
-      }),
-    });
-
-    if (response.status !== 401 && response.status !== 403) {
+    if (accountLanguageLoaded) {
+      const response = await apiFetch("/api/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          preferredLanguage: nextLocale,
+          automaticLanguageDetection: false,
+        }),
+      });
       const result = await response.json();
       if (!response.ok || result?.ok !== true) {
-        throw new Error(result?.message ?? "Unable to save the language preference.");
+        if (response.status === 401 || response.status === 403 || result?.message === "Unauthorized") {
+          setAccountLanguageLoaded(false);
+        } else {
+          throw new Error(result?.message ?? "Unable to save the language preference.");
+        }
       }
     }
 
     setLocale(nextLocale);
     manualLocale.current = true;
     persistLocale(nextLocale, false, true);
-  }, []);
+  }, [accountLanguageLoaded]);
 
   useEffect(() => {
     const localeMode = readCookie("smm_locale_auto");
