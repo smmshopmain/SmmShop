@@ -4812,3 +4812,232 @@ html[data-design="ledger"] body h2 {
   outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
+
+.public-service-page {
+  --service-accent: var(--motion-accent, #0f766e);
+  --service-accent-contrast: #fff;
+  --service-highlight: #ccfbf1;
+  --service-page-background: transparent;
+  --service-ink: #0f172a;
+  --service-muted: #475569;
+  --service-border: #e2e8f0;
+  --service-surface: rgb(255 255 255 / 84%);
+  --service-hero-start: #0f172a;
+  --service-hero-mid: #134e4a;
+  --service-hero-end: var(--service-accent);
+  --service-hero-muted: #e2e8f0;
+  --service-hero-surface: rgb(255 255 255 / 8%);
+  --service-hero-border: rgb(255 255 255 / 15%);
+  --service-hero-icon: rgb(255 255 255 / 10%);
+  background: var(--service-page-background);
+  color: var(--service-ink);
+}
+
+.service-page-orb-left {
+  background: color-mix(in srgb, var(--service-accent) 24%, transparent);
+}
+
+.service-page-orb-right {
+  background: color-mix(in srgb, var(--service-highlight) 44%, transparent);
+}
+
+.service-page-hero {
+  background:
+    radial-gradient(ellipse at 86% 12%, color-mix(in srgb, var(--service-highlight) 22%, transparent), transparent 28rem),
+    linear-gradient(125deg, var(--service-hero-start), var(--service-hero-mid) 56%, var(--service-hero-end));
+}
+
+.service-page-hero-glow {
+  background: color-mix(in srgb, var(--service-highlight) 24%, transparent);
+}
+
+.service-page-eyebrow {
+  border-color: var(--service-hero-border);
+  background: var(--service-hero-surface);
+  color: var(--service-highlight);
+}
+
+.service-page-heading-accent {
+  background-image: linear-gradient(90deg, var(--service-highlight), #fff);
+  background-clip: text;
+  color: transparent;
+}
+
+.service-page-hero-copy {
+  color: var(--service-hero-muted);
+}
+
+.service-page-primary-button {
+  background: var(--service-accent);
+  color: var(--service-accent-contrast);
+}
+
+.service-page-primary-button:hover {
+  background: color-mix(in srgb, var(--service-accent) 84%, #000);
+}
+
+.service-page-highlight,
+.service-page-icon-tile {
+  color: var(--service-highlight);
+}
+
+.service-page-hero-card {
+  border-color: var(--service-hero-border);
+  background: var(--service-hero-surface);
+}
+
+.service-page-icon-tile {
+  background: var(--service-hero-icon);
+}
+
+.service-page-hero-divider {
+  background: var(--service-hero-border);
+}
+
+.service-page-hero-muted {
+  color: var(--service-hero-muted);
+}
+
+.service-page-hero-callout {
+  border-color: var(--service-hero-border);
+  background: rgb(0 0 0 / 12%);
+}
+
+.service-page-muted {
+  color: var(--service-muted);
+}
+
+.service-page-link:hover,
+.service-page-accent-text {
+  color: var(--service-accent);
+}
+
+.service-page-breadcrumb {
+  background: var(--service-surface);
+  color: var(--service-ink);
+  box-shadow: 0 0 0 1px var(--service-border);
+}
+
+.service-page-surface {
+  border-color: var(--service-border);
+  background: var(--service-surface);
+  color: var(--service-ink);
+}
+
+.service-page-heading {
+  color: var(--service-ink);
+}
+
+.service-page-faq-list > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--service-border);
+}
+
+html[data-design="studio"] .public-service-page {
+  --service-highlight: #99f6e4;
+  --service-hero-start: #10232c;
+  --service-hero-mid: #124e4a;
+  --service-hero-end: #0e7490;
+  --service-page-background: #f1f6f7;
+}
+
+html[data-design="orbit"] .public-service-page {
+  --service-accent: #7048ef;
+  --service-accent-contrast: #24213b;
+  --service-highlight: #d9fb69;
+  --service-ink: #19172f;
+  --service-muted: #77758a;
+  --service-border: #e4e0ed;
+  --service-surface: rgb(255 255 255 / 90%);
+  --service-hero-start: #1b1935;
+  --service-hero-mid: #302264;
+  --service-hero-end: #7048ef;
+  --service-page-background: #f4f2fa;
+}
+
+html[data-design="atelier"] .public-service-page {
+  --service-accent: #b94e35;
+  --service-highlight: #f4bc80;
+  --service-ink: #30251f;
+  --service-muted: #76685e;
+  --service-border: #e5d8c9;
+  --service-surface: rgb(255 253 249 / 92%);
+  --service-hero-start: #302d28;
+  --service-hero-mid: #4c3a30;
+  --service-hero-end: #8d4936;
+  --service-page-background: #f5efe6;
+}
+
+html[data-design="pulse"] .public-service-page {
+  --service-accent: #67e8d0;
+  --service-accent-contrast: #10212b;
+  --service-highlight: #a7f3d0;
+  --service-ink: #e7f2ef;
+  --service-muted: #a6bbb8;
+  --service-border: #2a3c40;
+  --service-surface: rgb(23 36 42 / 92%);
+  --service-hero-start: #0b151a;
+  --service-hero-mid: #123d3b;
+  --service-hero-end: #166d68;
+  --service-hero-muted: #c5d8d4;
+  --service-hero-surface: rgb(255 255 255 / 7%);
+  --service-hero-border: rgb(255 255 255 / 14%);
+  --service-hero-icon: rgb(103 232 208 / 12%);
+  --service-page-background: #10191e;
+}
+
+html[data-design="midnight"] .public-service-page {
+  --service-accent: #818cf8;
+  --service-accent-contrast: #0b1020;
+  --service-highlight: #c4b5fd;
+  --service-ink: #e5e7eb;
+  --service-muted: #aab6ca;
+  --service-border: #334158;
+  --service-surface: rgb(27 38 59 / 92%);
+  --service-hero-start: #0b1020;
+  --service-hero-mid: #25254b;
+  --service-hero-end: #4338ca;
+  --service-hero-muted: #c5cde0;
+  --service-hero-surface: rgb(255 255 255 / 7%);
+  --service-hero-border: rgb(255 255 255 / 14%);
+  --service-hero-icon: rgb(129 140 248 / 12%);
+  --service-page-background: #0b1020;
+}
+
+html[data-design="meridian"] .public-service-page {
+  --service-accent: #315f86;
+  --service-highlight: #bfdbfe;
+  --service-ink: #1f2937;
+  --service-muted: #64748b;
+  --service-border: #d9e1e9;
+  --service-surface: rgb(255 255 255 / 90%);
+  --service-hero-start: #172536;
+  --service-hero-mid: #254760;
+  --service-hero-end: #315f86;
+  --service-page-background: #f1f4f7;
+}
+
+html[data-design="sage"] .public-service-page {
+  --service-accent: #55715a;
+  --service-highlight: #d9f99d;
+  --service-ink: #29372d;
+  --service-muted: #687568;
+  --service-border: #dce2d7;
+  --service-surface: rgb(255 254 250 / 90%);
+  --service-hero-start: #1c2a22;
+  --service-hero-mid: #364c3a;
+  --service-hero-end: #55715a;
+  --service-page-background: #f2f3ed;
+}
+
+html[data-design="ledger"] .public-service-page {
+  --service-accent: #8a3d46;
+  --service-highlight: #fecdd3;
+  --service-ink: #3a302d;
+  --service-muted: #766b64;
+  --service-border: #e2d5c9;
+  --service-surface: rgb(255 253 249 / 92%);
+  --service-hero-start: #2c1c20;
+  --service-hero-mid: #592b35;
+  --service-hero-end: #8a3d46;
+  --service-page-background: #f3eee7;
+}
