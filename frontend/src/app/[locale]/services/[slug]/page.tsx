@@ -15,6 +15,7 @@ import {
 import { isLocale, locales, publishedLocales } from "@/lib/i18n";
 import { getServicePlatform, SERVICE_PLATFORMS } from "@/lib/service-platforms";
 import { getPublicPlatformServices } from "@/lib/public-service-catalog";
+import { CurrentServiceCatalog } from "@/components/current-service-catalog";
 import { serverSeoSettings } from "@/lib/server-api";
 import { getServicePageMessage } from "@/lib/translations";
 
@@ -153,7 +154,7 @@ export default async function LocalizedServicePage({
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/dashboard/services"
+                  href={`/dashboard/services?platform=${platform.id}`}
                   className="service-page-primary-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   {getServicePageMessage(locale, "exploreServices")}
@@ -228,34 +229,14 @@ export default async function LocalizedServicePage({
           ))}
         </section>
 
-        {services && (
-          <section aria-labelledby="live-catalog-title" className="service-page-surface mt-10 rounded-[1.75rem] border p-6 shadow-sm sm:p-8">
-            <div className="mb-5">
-              <h2 id="live-catalog-title" className="service-page-heading text-2xl font-extrabold tracking-tight">
-                {getServicePageMessage(locale, "currentCatalog")}
-              </h2>
-              <p className="service-page-muted mt-2 text-sm leading-6">
-                {getServicePageMessage(locale, "availability")}
-              </p>
-            </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {services.slice(0, 8).map((service, index) => (
-                <li key={`${service.providerServiceId}-${index}`} className="service-page-faq-list min-w-0 rounded-2xl border p-4">
-                  <h3 className="service-page-heading break-words text-sm font-bold">{service.name}</h3>
-                  <p className="service-page-muted mt-1 break-words text-xs">{service.category}</p>
-                  <p className="service-page-accent-text mt-3 text-sm font-bold">
-                    Rs.{service.sellingRate.toFixed(2)} / 1,000
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {services === null && (
-          <p role="status" className="service-page-surface mt-10 rounded-2xl border p-5 text-sm">
-            {getServicePageMessage(locale, "catalogUnavailable")}
-          </p>
-        )}
+        <CurrentServiceCatalog
+          platform={platform.id}
+          initialServices={services ?? []}
+          title={getServicePageMessage(locale, "currentCatalog")}
+          availability={getServicePageMessage(locale, "availability")}
+          unavailableMessage={getServicePageMessage(locale, "catalogUnavailable")}
+          refreshErrorMessage={getServicePageMessage(locale, "catalogRefreshError")}
+        />
 
         <section aria-labelledby="faq-title" className="service-page-surface mt-10 overflow-hidden rounded-[1.75rem] border shadow-sm sm:mt-12">
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12 lg:p-10">

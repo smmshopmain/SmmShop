@@ -2,8 +2,16 @@ import { AppShell } from "@/components/app-shell";
 import { ServiceBrowser } from "@/components/service-browser";
 import { ArrowUpRight, BadgeCheck, Zap } from "lucide-react";
 import Link from "next/link";
+import { getServicePlatform } from "@/lib/service-platforms";
 
-export default function ServicesPage() {
+export default async function ServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ platform?: string | string[] }>;
+}) {
+  const { platform } = await searchParams;
+  const initialPlatform = typeof platform === "string" ? getServicePlatform(platform)?.id : undefined;
+
   return (
     <AppShell>
       <section className="service-page-hero mb-6 overflow-hidden rounded-[1.8rem] bg-slate-950 px-5 py-6 text-white shadow-xl shadow-slate-900/10 sm:px-8 sm:py-8">
@@ -27,7 +35,10 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      <ServiceBrowser />
+      <ServiceBrowser
+        key={initialPlatform ?? ""}
+        initialPlatform={initialPlatform}
+      />
     </AppShell>
   );
 }

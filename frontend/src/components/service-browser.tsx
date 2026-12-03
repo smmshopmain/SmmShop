@@ -81,10 +81,10 @@ const PLATFORM_OPTIONS: Array<{
   { id: "other", label: "Other platforms", Icon: FaPlus, color: "text-slate-700" },
 ];
 
-export function ServiceBrowser() {
+export function ServiceBrowser({ initialPlatform }: { initialPlatform?: ServicePlatformId }) {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-  const [platform, setPlatform] = useState<PlatformFilterId>("");
+  const [platform, setPlatform] = useState<PlatformFilterId>(initialPlatform ?? "");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [selected, setSelected] = useState<ServiceItem | null>(null);
