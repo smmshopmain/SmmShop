@@ -34,9 +34,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) return {};
+  if (!isLocale(locale)) notFound();
   const platform = getServicePlatform(slug);
-  if (!platform) return {};
+  if (!platform) notFound();
   const [seo, services] = await Promise.all([
     serverSeoSettings(),
     getPublicPlatformServices(platform.id),
