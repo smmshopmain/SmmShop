@@ -18,7 +18,9 @@ export type HomeCopyKey =
   | "orders"
   | "active"
   | "recentActivity"
-  | "viewAll";
+  | "viewAll"
+  | "platformsTitle"
+  | "platformsDescription";
 
 const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
   en: {
@@ -40,6 +42,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Active",
     recentActivity: "Recent activity",
     viewAll: "View all",
+    platformsTitle: "Explore available platforms",
+    platformsDescription: "Open a platform page to review currently active services and catalog pricing.",
   },
   hi: {
     catalogTitle: "आसान सेवा सूची",
@@ -60,6 +64,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "सक्रिय",
     recentActivity: "हाल की गतिविधि",
     viewAll: "सभी देखें",
+    platformsTitle: "उपलब्ध प्लेटफ़ॉर्म देखें",
+    platformsDescription: "सक्रिय सेवाएँ और कैटलॉग की कीमतें देखने के लिए प्लेटफ़ॉर्म चुनें।",
   },
   es: {
     catalogTitle: "Un catálogo fácil de usar",
@@ -80,6 +86,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Activos",
     recentActivity: "Actividad reciente",
     viewAll: "Ver todo",
+    platformsTitle: "Explora las plataformas disponibles",
+    platformsDescription: "Abre una plataforma para consultar los servicios activos y sus precios actuales.",
   },
   fr: {
     catalogTitle: "Un catalogue simple à utiliser",
@@ -100,6 +108,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Actives",
     recentActivity: "Activité récente",
     viewAll: "Tout voir",
+    platformsTitle: "Explorez les plateformes disponibles",
+    platformsDescription: "Ouvrez une plateforme pour consulter les services actifs et leurs tarifs actuels.",
   },
   de: {
     catalogTitle: "Ein übersichtlicher Servicekatalog",
@@ -120,6 +130,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Aktiv",
     recentActivity: "Letzte Aktivitäten",
     viewAll: "Alle ansehen",
+    platformsTitle: "Verfügbare Plattformen entdecken",
+    platformsDescription: "Öffne eine Plattform, um aktive Services und aktuelle Katalogpreise anzusehen.",
   },
   ar: {
     catalogTitle: "كتالوج خدمات سهل الاستخدام",
@@ -140,6 +152,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "النشطة",
     recentActivity: "النشاط الأخير",
     viewAll: "عرض الكل",
+    platformsTitle: "استكشف المنصات المتاحة",
+    platformsDescription: "افتح منصة للاطلاع على الخدمات النشطة وأسعار الكتالوج الحالية.",
   },
   pt: {
     catalogTitle: "Um catálogo fácil de usar",
@@ -160,6 +174,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Ativos",
     recentActivity: "Atividade recente",
     viewAll: "Ver tudo",
+    platformsTitle: "Explore as plataformas disponíveis",
+    platformsDescription: "Abra uma plataforma para consultar os serviços ativos e os preços atuais do catálogo.",
   },
   ru: {
     catalogTitle: "Удобный каталог услуг",
@@ -180,6 +196,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Активные",
     recentActivity: "Последние действия",
     viewAll: "Показать все",
+    platformsTitle: "Доступные платформы",
+    platformsDescription: "Откройте платформу, чтобы посмотреть активные услуги и текущие цены каталога.",
   },
   zh: {
     catalogTitle: "简单易用的服务目录",
@@ -200,6 +218,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "进行中",
     recentActivity: "近期活动",
     viewAll: "查看全部",
+    platformsTitle: "浏览可用平台",
+    platformsDescription: "打开平台页面，查看当前有效的服务和目录价格。",
   },
   ja: {
     catalogTitle: "使いやすいサービス一覧",
@@ -220,6 +240,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "進行中",
     recentActivity: "最近のアクティビティ",
     viewAll: "すべて表示",
+    platformsTitle: "利用可能なプラットフォーム",
+    platformsDescription: "プラットフォームを開いて、現在利用できるサービスとカタログ価格をご確認ください。",
   },
   id: {
     catalogTitle: "Katalog layanan yang mudah",
@@ -240,6 +262,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Aktif",
     recentActivity: "Aktivitas terbaru",
     viewAll: "Lihat semua",
+    platformsTitle: "Jelajahi platform yang tersedia",
+    platformsDescription: "Buka platform untuk melihat layanan aktif dan harga katalog saat ini.",
   },
   tr: {
     catalogTitle: "Kullanımı kolay hizmet kataloğu",
@@ -260,6 +284,8 @@ const homeMessages: Record<Locale, Record<HomeCopyKey, string>> = {
     active: "Aktif",
     recentActivity: "Son etkinlikler",
     viewAll: "Tümünü gör",
+    platformsTitle: "Mevcut platformları keşfedin",
+    platformsDescription: "Aktif hizmetleri ve güncel katalog fiyatlarını görmek için bir platform açın.",
   },
 };
 

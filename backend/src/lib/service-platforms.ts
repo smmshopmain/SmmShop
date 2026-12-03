@@ -117,3 +117,19 @@ export type ServicePlatform = (typeof SERVICE_PLATFORMS)[number];
 export function getServicePlatform(id: string | null | undefined) {
   return SERVICE_PLATFORMS.find((platform) => platform.id === id);
 }
+
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function getServicePlatformConditions(platform: ServicePlatform) {
+  const expressions = platform.keywords.map((keyword) => new RegExp(escapeRegex(keyword), "i"));
+  return [
+    ...expressions.map((expression) => ({ category: expression })),
+    ...expressions.map((expression) => ({ name: expression })),
+  ];
+}
+
+export function getServicePlatformFilter(platform: ServicePlatform) {
+  return { $or: getServicePlatformConditions(platform) };
+}

@@ -50,6 +50,7 @@ export async function serverSeoSettings() {
         "x-seo-internal-secret": secret,
       },
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error(`Internal SEO settings request failed (HTTP ${response.status}).`);
 

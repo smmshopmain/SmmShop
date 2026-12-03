@@ -1,27 +1,16 @@
 import { NextRequest } from "next/server";
 import { fail, ok } from "@/lib/api";
 import { dbConnect } from "@/lib/db";
-import { getServicePlatform, SERVICE_PLATFORMS, type ServicePlatform } from "@/lib/service-platforms";
+import {
+  getServicePlatform,
+  getServicePlatformConditions,
+  getServicePlatformFilter,
+  SERVICE_PLATFORMS,
+} from "@/lib/service-platforms";
 import { Category, Service } from "@/models";
 
-function escapeRegex(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function buildPlatformConditions(platform: ServicePlatform) {
-  const expressions = platform.keywords.map((keyword) => new RegExp(escapeRegex(keyword), "i"));
-  return [
-    ...expressions.map((expression) => ({ category: expression })),
-    ...expressions.map((expression) => ({ name: expression })),
-  ];
-}
-
-function buildPlatformFilter(platform: ServicePlatform) {
-  return { $or: buildPlatformConditions(platform) };
-}
-
 function buildOtherPlatformFilter() {
-  return { $nor: SERVICE_PLATFORMS.flatMap((item) => buildPlatformConditions(item)) };
+  return { $nor: SERVICE_PLATFORMS.flatMap((item) => getServicePlatformConditions(item)) };
 }
 
 export async function GET(request: NextRequest) {
@@ -35,7 +24,7 @@ export async function GET(request: NextRequest) {
     if (serviceId && !/^[a-f\d]{24}$/i.test(serviceId)) return fail("Invalid service id.");
     const platform = getServicePlatform(platformParam);
     const platformFilter = platform
-      ? buildPlatformFilter(platform)
+      ? getServicePlatformFilter(platform)
       : platformParam === "other"
         ? buildOtherPlatformFilter()
         : null;

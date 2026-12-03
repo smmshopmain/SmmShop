@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, locales, localeNames, publishedLocales, type Locale } from "@/lib/i18n";
+import { isLocale, locales, publishedLocales } from "@/lib/i18n";
 import { serverSeoSettings } from "@/lib/server-api";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://smmshop.vercel.app").replace(/\/+$/, "");
@@ -22,14 +22,16 @@ export async function generateMetadata({
   const canonical = `${siteUrl}/${locale}`;
   const seo = await serverSeoSettings();
   const published = publishedLocales.includes(locale);
-  const indexable = published && seo?.indexPublicPages !== false;
+  const indexable = published && seo?.indexPublicPages === true;
+  const title = seo?.defaultTitle || "SMM Panel | Social Growth, Simplified";
+  const description = seo?.defaultDescription || "Manage social media services, orders, wallet, and support from one professional reseller workspace.";
 
   return {
     title: {
-      default: seo?.defaultTitle || "SMM Panel | Social Growth, Simplified",
+      default: title,
       template: "%s | SMM Panel",
     },
-    description: seo?.defaultDescription || "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
+    description,
     alternates: {
       canonical,
       languages: indexable
@@ -41,13 +43,19 @@ export async function generateMetadata({
       : { index: false, follow: false },
     verification: seo?.googleVerification ? { google: seo.googleVerification } : undefined,
     openGraph: {
-      title: "SMM Shop",
-      description: "Social growth and reseller services.",
+      title,
+      description,
       url: canonical,
       siteName: "SMM Shop",
       locale,
       type: "website",
       ...(seo?.socialImageUrl ? { images: [{ url: seo.socialImageUrl }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(seo?.socialImageUrl ? { images: [seo.socialImageUrl] } : {}),
     },
   };
 }
@@ -69,10 +77,19 @@ export default async function LocaleLayout({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "SMM Shop",
-            url: siteUrl,
-            inLanguage: localeNames[locale as Locale],
+            "@graph": [
+              {
+                "@type": "Organization",
+                name: "SMM Shop",
+                url: siteUrl,
+              },
+              {
+                "@type": "WebSite",
+                name: "SMM Shop",
+                url: siteUrl,
+                inLanguage: locale,
+              },
+            ],
           }),
         }}
       />

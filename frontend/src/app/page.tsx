@@ -12,8 +12,13 @@ import {
 import { defaultLocale, type Locale } from "@/lib/i18n";
 import { getPublicMessage } from "@/lib/translations";
 import { getHomeMessage } from "@/lib/home-translations";
+import { getActiveServicePlatformIds } from "@/lib/public-service-catalog";
+import { SERVICE_PLATFORMS } from "@/lib/service-platforms";
 
-export default function Home({ locale = defaultLocale }: { locale?: Locale } = {}) {
+export default async function Home({ locale = defaultLocale }: { locale?: Locale } = {}) {
+  const activePlatformIds = await getActiveServicePlatformIds();
+  const activePlatformSet = new Set(activePlatformIds ?? []);
+  const activePlatforms = SERVICE_PLATFORMS.filter((platform) => activePlatformSet.has(platform.id));
   const features = [
     { icon: Layers3, title: getHomeMessage(locale, "catalogTitle"), text: getHomeMessage(locale, "catalogText") },
     { icon: WalletCards, title: getHomeMessage(locale, "walletTitle"), text: getHomeMessage(locale, "walletText") },
@@ -151,6 +156,30 @@ export default function Home({ locale = defaultLocale }: { locale?: Locale } = {
           ))}
         </div>
       </section>
+
+      {activePlatforms.length > 0 && (
+        <section aria-labelledby="available-platforms-title" className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-10">
+          <div className="mb-5 max-w-2xl">
+            <h2 id="available-platforms-title" className="text-2xl font-bold tracking-tight text-slate-950">
+              {getHomeMessage(locale, "platformsTitle")}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              {getHomeMessage(locale, "platformsDescription")}
+            </p>
+          </div>
+          <nav aria-label={getHomeMessage(locale, "platformsTitle")} className="flex flex-wrap gap-2">
+            {activePlatforms.map((platform) => (
+              <Link
+                key={platform.id}
+                href={`/${locale}/services/${platform.id}` as never}
+                className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-teal-300 hover:text-teal-800"
+              >
+                {platform.label}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      )}
     </main>
   );
 }

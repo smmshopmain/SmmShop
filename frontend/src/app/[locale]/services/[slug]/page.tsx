@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { isLocale, locales, publishedLocales } from "@/lib/i18n";
 import { getServicePlatform, SERVICE_PLATFORMS } from "@/lib/service-platforms";
+import { getPublicPlatformServices } from "@/lib/public-service-catalog";
+import { serverSeoSettings } from "@/lib/server-api";
 import { getServicePageMessage } from "@/lib/translations";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://smmshop.vercel.app").replace(/\/+$/, "");
@@ -33,10 +35,17 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const platform = getServicePlatform(slug);
   if (!platform) return {};
+  const [seo, services] = await Promise.all([
+    serverSeoSettings(),
+    getPublicPlatformServices(platform.id),
+  ]);
   const canonical = `${siteUrl}/${locale}/services/${slug}`;
   const title = getServicePageMessage(locale, "platformServices", platform.label);
   const description = getServicePageMessage(locale, "metadataDescription", platform.label);
-  const indexable = publishedLocales.includes(locale);
+  const indexable = publishedLocales.includes(locale)
+    && seo?.indexPublicPages === true
+    && services !== null
+    && services.length > 0;
 
   return {
     title,
@@ -50,6 +59,21 @@ export async function generateMetadata({
     robots: indexable
       ? { index: true, follow: true }
       : { index: false, follow: false },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "SMM Shop",
+      locale,
+      type: "website",
+      ...(seo?.socialImageUrl ? { images: [{ url: seo.socialImageUrl }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(seo?.socialImageUrl ? { images: [seo.socialImageUrl] } : {}),
+    },
   };
 }
 
@@ -62,6 +86,8 @@ export default async function LocalizedServicePage({
   if (!isLocale(locale)) notFound();
   const platform = getServicePlatform(slug);
   if (!platform) notFound();
+  const services = await getPublicPlatformServices(platform.id);
+  if (services?.length === 0) notFound();
 
   const pageUrl = `${siteUrl}/${locale}/services/${slug}`;
   const breadcrumb = {
@@ -200,6 +226,35 @@ export default async function LocalizedServicePage({
           ))}
         </section>
 
+        {services && (
+          <section aria-labelledby="live-catalog-title" className="service-page-surface mt-10 rounded-[1.75rem] border p-6 shadow-sm sm:p-8">
+            <div className="mb-5">
+              <h2 id="live-catalog-title" className="service-page-heading text-2xl font-extrabold tracking-tight">
+                {getServicePageMessage(locale, "currentCatalog")}
+              </h2>
+              <p className="service-page-muted mt-2 text-sm leading-6">
+                {getServicePageMessage(locale, "availability")}
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {services.slice(0, 8).map((service, index) => (
+                <li key={`${service.providerServiceId}-${index}`} className="service-page-faq-list min-w-0 rounded-2xl border p-4">
+                  <h3 className="service-page-heading break-words text-sm font-bold">{service.name}</h3>
+                  <p className="service-page-muted mt-1 break-words text-xs">{service.category}</p>
+                  <p className="service-page-accent-text mt-3 text-sm font-bold">
+                    Rs.{service.sellingRate.toFixed(2)} / 1,000
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {services === null && (
+          <p role="status" className="service-page-surface mt-10 rounded-2xl border p-5 text-sm">
+            {getServicePageMessage(locale, "catalogUnavailable")}
+          </p>
+        )}
+
         <section aria-labelledby="faq-title" className="service-page-surface mt-10 overflow-hidden rounded-[1.75rem] border shadow-sm sm:mt-12">
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12 lg:p-10">
             <div>
@@ -226,6 +281,12 @@ export default async function LocalizedServicePage({
                 <h3 className="service-page-heading text-base font-bold">{getServicePageMessage(locale, "outcomesQuestion")}</h3>
                 <p className="service-page-muted mt-2 text-sm leading-6">
                   {getServicePageMessage(locale, "outcomesAnswer")}
+                </p>
+              </section>
+              <section className="py-5 last:pb-0">
+                <h3 className="service-page-heading text-base font-bold">{getServicePageMessage(locale, "refundQuestion")}</h3>
+                <p className="service-page-muted mt-2 text-sm leading-6">
+                  {getServicePageMessage(locale, "refundAnswer")}
                 </p>
               </section>
             </div>

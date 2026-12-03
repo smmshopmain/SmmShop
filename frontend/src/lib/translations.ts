@@ -127,12 +127,12 @@ const messages: Record<Locale, Record<PublicMessageKey, string>> = {
 export type ServicePageKey =
   | "catalogLabel" | "breadcrumbLabel" | "home" | "services" | "platformServices" | "madeSimple" | "description"
   | "exploreServices" | "createAccount" | "benefitCatalog" | "benefitDetails"
-  | "benefitOrders" | "platform" | "currentCatalog" | "availability"
+  | "benefitOrders" | "platform" | "currentCatalog" | "availability" | "catalogUnavailable"
   | "clearDetails" | "reviewBeforeOrder" | "termsNotice" | "howCatalogWorks"
   | "explore" | "review" | "manage" | "stepExplore" | "stepReview"
   | "stepManage" | "needToKnow" | "faqTitle" | "faqIntro"
   | "availableQuestion" | "availabilityAnswer" | "outcomesQuestion"
-  | "outcomesAnswer" | "metadataDescription";
+  | "outcomesAnswer" | "refundQuestion" | "refundAnswer" | "metadataDescription";
 
 const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
   en: {
@@ -141,7 +141,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Explore services", createAccount: "Create account",
     benefitCatalog: "Browse the active catalog", benefitDetails: "Review service details",
     benefitOrders: "Manage orders in one place", platform: "Platform",
-    currentCatalog: "Current catalog", availability: "Availability may change",
+    currentCatalog: "Current catalog", availability: "Availability may change", catalogUnavailable: "The live catalog is temporarily unavailable. Please try again later.",
     clearDetails: "Clear service details", reviewBeforeOrder: "Review before ordering",
     termsNotice: "Service availability and terms are shown in the live catalog.",
     howCatalogWorks: "How the catalog works", explore: "Explore", review: "Review", manage: "Manage",
@@ -154,6 +154,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "The active catalog is determined by current synchronized providers and can change over time. Review the live catalog before placing an order.",
     outcomesQuestion: "Are delivery outcomes guaranteed?",
     outcomesAnswer: "No specific rankings or engagement outcomes are guaranteed. Refer to the service description and provider terms before purchase.",
+    refundQuestion: "When is an order eligible for a refund?",
+    refundAnswer: "Orders that a provider cannot start are automatically refunded. Wrong, private, or invalid links and customer-canceled orders are not eligible for refunds.",
     metadataDescription: "Explore available {platform} social media services and place orders through SMM Shop.",
   },
   hi: {
@@ -162,7 +164,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "सेवाएँ देखें", createAccount: "खाता बनाएँ",
     benefitCatalog: "सक्रिय सेवा सूची देखें", benefitDetails: "सेवा की जानकारी जाँचें",
     benefitOrders: "ऑर्डर एक जगह संभालें", platform: "प्लेटफ़ॉर्म",
-    currentCatalog: "मौजूदा सेवा सूची", availability: "उपलब्धता बदल सकती है",
+    currentCatalog: "मौजूदा सेवा सूची", availability: "उपलब्धता बदल सकती है", catalogUnavailable: "लाइव सेवा सूची अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।",
     clearDetails: "सेवा की स्पष्ट जानकारी", reviewBeforeOrder: "ऑर्डर से पहले जाँचें",
     termsNotice: "सेवाओं की उपलब्धता और शर्तें लाइव सूची में दिखाई जाती हैं।",
     howCatalogWorks: "सेवा सूची कैसे काम करती है", explore: "देखें", review: "जाँचें", manage: "संभालें",
@@ -175,6 +177,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "सक्रिय सूची मौजूदा सिंक्रोनाइज़ किए गए प्रदाताओं पर निर्भर करती है और बदल सकती है। ऑर्डर देने से पहले लाइव सूची देखें।",
     outcomesQuestion: "क्या डिलीवरी के नतीजों की गारंटी है?",
     outcomesAnswer: "किसी खास रैंकिंग या एंगेजमेंट नतीजे की गारंटी नहीं है। खरीदने से पहले सेवा विवरण और प्रदाता की शर्तें पढ़ें।",
+    refundQuestion: "किन ऑर्डर पर रिफंड मिल सकता है?",
+    refundAnswer: "जिन ऑर्डर को प्रदाता शुरू नहीं कर पाता, उनका रिफंड अपने-आप किया जाता है। गलत, निजी या अमान्य लिंक और ग्राहक द्वारा रद्द किए गए ऑर्डर रिफंड के पात्र नहीं हैं।",
     metadataDescription: "SMM Shop पर उपलब्ध {platform} सोशल मीडिया सेवाएँ देखें और ऑर्डर दें।",
   },
   es: {
@@ -183,7 +187,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Explorar servicios", createAccount: "Crear cuenta",
     benefitCatalog: "Ver el catálogo activo", benefitDetails: "Consultar detalles del servicio",
     benefitOrders: "Gestionar pedidos en un solo lugar", platform: "Plataforma",
-    currentCatalog: "Catálogo actual", availability: "La disponibilidad puede cambiar",
+    currentCatalog: "Catálogo actual", availability: "La disponibilidad puede cambiar", catalogUnavailable: "El catálogo en vivo no está disponible temporalmente. Inténtalo de nuevo más tarde.",
     clearDetails: "Detalles claros del servicio", reviewBeforeOrder: "Revisa antes de pedir",
     termsNotice: "La disponibilidad y las condiciones aparecen en el catálogo activo.",
     howCatalogWorks: "Cómo funciona el catálogo", explore: "Explorar", review: "Revisar", manage: "Gestionar",
@@ -196,6 +200,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "El catálogo activo depende de los proveedores sincronizados y puede cambiar. Revísalo antes de hacer un pedido.",
     outcomesQuestion: "¿Se garantizan los resultados de entrega?",
     outcomesAnswer: "No se garantizan posiciones ni resultados de interacción. Consulta la descripción y las condiciones del proveedor.",
+    refundQuestion: "¿Cuándo se puede reembolsar un pedido?",
+    refundAnswer: "Los pedidos que un proveedor no puede iniciar se reembolsan automáticamente. Los enlaces incorrectos, privados o no válidos y los pedidos cancelados por el cliente no son reembolsables.",
     metadataDescription: "Explora servicios de redes sociales de {platform} y haz pedidos en SMM Shop.",
   },
   fr: {
@@ -204,7 +210,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Explorer les services", createAccount: "Créer un compte",
     benefitCatalog: "Parcourir le catalogue actif", benefitDetails: "Consulter les détails du service",
     benefitOrders: "Gérer les commandes au même endroit", platform: "Plateforme",
-    currentCatalog: "Catalogue actuel", availability: "La disponibilité peut changer",
+    currentCatalog: "Catalogue actuel", availability: "La disponibilité peut changer", catalogUnavailable: "Le catalogue en direct est temporairement indisponible. Veuillez réessayer plus tard.",
     clearDetails: "Des détails clairs", reviewBeforeOrder: "Vérifiez avant de commander",
     termsNotice: "La disponibilité et les conditions figurent dans le catalogue actif.",
     howCatalogWorks: "Fonctionnement du catalogue", explore: "Explorer", review: "Vérifier", manage: "Gérer",
@@ -217,6 +223,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "Le catalogue actif dépend des fournisseurs synchronisés et peut évoluer. Consultez-le avant de commander.",
     outcomesQuestion: "Les résultats de livraison sont-ils garantis ?",
     outcomesAnswer: "Aucun classement ni résultat d’engagement précis n’est garanti. Consultez la description et les conditions du fournisseur.",
+    refundQuestion: "Quand une commande peut-elle être remboursée ?",
+    refundAnswer: "Les commandes qu’un fournisseur ne peut pas démarrer sont remboursées automatiquement. Les liens incorrects, privés ou invalides et les commandes annulées par le client ne sont pas remboursables.",
     metadataDescription: "Découvrez les services de réseaux sociaux {platform} disponibles sur SMM Shop.",
   },
   de: {
@@ -225,7 +233,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Services entdecken", createAccount: "Konto erstellen",
     benefitCatalog: "Aktiven Katalog durchsuchen", benefitDetails: "Servicedetails prüfen",
     benefitOrders: "Bestellungen zentral verwalten", platform: "Plattform",
-    currentCatalog: "Aktueller Katalog", availability: "Verfügbarkeit kann sich ändern",
+    currentCatalog: "Aktueller Katalog", availability: "Verfügbarkeit kann sich ändern", catalogUnavailable: "Der Live-Katalog ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
     clearDetails: "Klare Servicedetails", reviewBeforeOrder: "Vor der Bestellung prüfen",
     termsNotice: "Verfügbarkeit und Bedingungen findest du im aktuellen Katalog.",
     howCatalogWorks: "So funktioniert der Katalog", explore: "Entdecken", review: "Prüfen", manage: "Verwalten",
@@ -238,6 +246,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "Der aktive Katalog hängt von synchronisierten Anbietern ab und kann sich ändern. Prüfe ihn vor der Bestellung.",
     outcomesQuestion: "Sind Lieferergebnisse garantiert?",
     outcomesAnswer: "Bestimmte Rankings oder Interaktionen werden nicht garantiert. Beachte Servicebeschreibung und Anbieterbedingungen.",
+    refundQuestion: "Wann ist eine Bestellung erstattungsfähig?",
+    refundAnswer: "Bestellungen, die ein Anbieter nicht starten kann, werden automatisch erstattet. Falsche, private oder ungültige Links sowie vom Kunden stornierte Bestellungen sind nicht erstattungsfähig.",
     metadataDescription: "Entdecke verfügbare {platform}-Social-Media-Services bei SMM Shop.",
   },
   ar: {
@@ -246,7 +256,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "استكشف الخدمات", createAccount: "إنشاء حساب",
     benefitCatalog: "تصفّح الكتالوج النشط", benefitDetails: "راجع تفاصيل الخدمة",
     benefitOrders: "أدر الطلبات في مكان واحد", platform: "المنصة",
-    currentCatalog: "الكتالوج الحالي", availability: "قد يتغير التوفر",
+    currentCatalog: "الكتالوج الحالي", availability: "قد يتغير التوفر", catalogUnavailable: "الكتالوج المباشر غير متاح مؤقتًا. يُرجى المحاولة مرة أخرى لاحقًا.",
     clearDetails: "تفاصيل واضحة للخدمة", reviewBeforeOrder: "راجع قبل الطلب",
     termsNotice: "تظهر الخدمات المتاحة وشروطها في الكتالوج المباشر.",
     howCatalogWorks: "طريقة عمل الكتالوج", explore: "استكشف", review: "راجع", manage: "أدر",
@@ -259,6 +269,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "يعتمد الكتالوج النشط على المزوّدين المتزامنين وقد يتغير. راجعه قبل تقديم الطلب.",
     outcomesQuestion: "هل نتائج التسليم مضمونة؟",
     outcomesAnswer: "لا نضمن ترتيبًا أو تفاعلاً محددًا. راجع وصف الخدمة وشروط المزوّد قبل الشراء.",
+    refundQuestion: "متى يكون الطلب مؤهلاً للاسترداد؟",
+    refundAnswer: "تُسترد تلقائيًا قيمة الطلبات التي يتعذر على المزوّد البدء بها. الروابط الخاطئة أو الخاصة أو غير الصالحة والطلبات التي يلغيها العميل غير مؤهلة للاسترداد.",
     metadataDescription: "استكشف خدمات {platform} المتاحة على SMM Shop وقدّم طلباتك.",
   },
   pt: {
@@ -267,7 +279,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Explorar serviços", createAccount: "Criar conta",
     benefitCatalog: "Ver o catálogo ativo", benefitDetails: "Conferir detalhes do serviço",
     benefitOrders: "Gerenciar pedidos em um só lugar", platform: "Plataforma",
-    currentCatalog: "Catálogo atual", availability: "A disponibilidade pode mudar",
+    currentCatalog: "Catálogo atual", availability: "A disponibilidade pode mudar", catalogUnavailable: "O catálogo ao vivo está temporariamente indisponível. Tente novamente mais tarde.",
     clearDetails: "Detalhes claros do serviço", reviewBeforeOrder: "Confira antes de pedir",
     termsNotice: "A disponibilidade e as condições aparecem no catálogo ativo.",
     howCatalogWorks: "Como o catálogo funciona", explore: "Explorar", review: "Conferir", manage: "Gerenciar",
@@ -280,6 +292,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "O catálogo ativo depende dos provedores sincronizados e pode mudar. Confira antes de fazer um pedido.",
     outcomesQuestion: "Os resultados de entrega são garantidos?",
     outcomesAnswer: "Não garantimos posições ou resultados específicos de engajamento. Consulte a descrição e as condições do provedor.",
+    refundQuestion: "Quando um pedido pode ser reembolsado?",
+    refundAnswer: "Pedidos que o provedor não consegue iniciar são reembolsados automaticamente. Links incorretos, privados ou inválidos e pedidos cancelados pelo cliente não são reembolsáveis.",
     metadataDescription: "Explore serviços de redes sociais de {platform} disponíveis na SMM Shop.",
   },
   ru: {
@@ -288,7 +302,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Каталог услуг", createAccount: "Создать аккаунт",
     benefitCatalog: "Открыть актуальный каталог", benefitDetails: "Изучить описание услуги",
     benefitOrders: "Управлять заказами в одном месте", platform: "Платформа",
-    currentCatalog: "Текущий каталог", availability: "Доступность может меняться",
+    currentCatalog: "Текущий каталог", availability: "Доступность может меняться", catalogUnavailable: "Текущий каталог временно недоступен. Повторите попытку позже.",
     clearDetails: "Понятное описание услуг", reviewBeforeOrder: "Проверьте перед заказом",
     termsNotice: "Актуальные услуги и условия указаны в каталоге.",
     howCatalogWorks: "Как работает каталог", explore: "Выбрать", review: "Проверить", manage: "Управлять",
@@ -301,6 +315,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "Каталог зависит от синхронизированных поставщиков и может меняться. Проверьте его перед заказом.",
     outcomesQuestion: "Гарантированы ли результаты доставки?",
     outcomesAnswer: "Конкретные позиции и показатели вовлечённости не гарантируются. Ознакомьтесь с описанием и условиями поставщика.",
+    refundQuestion: "В каких случаях возможен возврат?",
+    refundAnswer: "Заказы, которые поставщик не может начать, возвращаются автоматически. Заказы с неверными, закрытыми или недействительными ссылками, а также отменённые клиентом, возврату не подлежат.",
     metadataDescription: "Изучите доступные услуги {platform} и оформите заказ в SMM Shop.",
   },
   zh: {
@@ -309,7 +325,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "浏览服务", createAccount: "创建账户",
     benefitCatalog: "浏览当前目录", benefitDetails: "查看服务详情",
     benefitOrders: "集中管理订单", platform: "平台",
-    currentCatalog: "当前目录", availability: "服务可能会有变化",
+    currentCatalog: "当前目录", availability: "服务可能会有变化", catalogUnavailable: "实时目录暂时无法访问，请稍后重试。",
     clearDetails: "服务信息清晰", reviewBeforeOrder: "下单前请查看",
     termsNotice: "实时目录中会显示服务可用性和相关条款。",
     howCatalogWorks: "目录使用方式", explore: "浏览", review: "查看", manage: "管理",
@@ -322,6 +338,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "当前目录由已同步的服务商决定，内容可能变化。下单前请查看实时目录。",
     outcomesQuestion: "能保证交付结果吗？",
     outcomesAnswer: "不保证特定排名或互动结果。购买前请查看服务说明和服务商条款。",
+    refundQuestion: "什么情况下可以退款？",
+    refundAnswer: "服务商无法开始处理的订单会自动退款。错误、私密或无效链接的订单，以及由客户取消的订单不符合退款条件。",
     metadataDescription: "浏览 SMM Shop 提供的{platform}社交媒体服务并下单。",
   },
   ja: {
@@ -330,7 +348,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "サービスを見る", createAccount: "アカウントを作成",
     benefitCatalog: "提供中の一覧を見る", benefitDetails: "サービス詳細を確認",
     benefitOrders: "注文をまとめて管理", platform: "プラットフォーム",
-    currentCatalog: "現在のサービス一覧", availability: "提供状況は変わる場合があります",
+    currentCatalog: "現在のサービス一覧", availability: "提供状況は変わる場合があります", catalogUnavailable: "サービス一覧は一時的に利用できません。しばらくしてからもう一度お試しください。",
     clearDetails: "わかりやすいサービス詳細", reviewBeforeOrder: "注文前にご確認ください",
     termsNotice: "サービスの提供状況と条件は最新の一覧に表示されます。",
     howCatalogWorks: "一覧の使い方", explore: "見る", review: "確認", manage: "管理",
@@ -343,6 +361,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "一覧は同期済みプロバイダーに基づき、随時変更されます。注文前に最新情報をご確認ください。",
     outcomesQuestion: "成果は保証されますか？",
     outcomesAnswer: "特定の順位やエンゲージメント結果は保証されません。購入前に説明と提供元の条件をご確認ください。",
+    refundQuestion: "注文の返金はどのような場合に可能ですか？",
+    refundAnswer: "プロバイダーが開始できない注文は自動返金されます。誤ったリンク、非公開リンク、無効なリンク、お客様がキャンセルした注文は返金対象外です。",
     metadataDescription: "SMM Shopで利用できる{platform}のソーシャルメディアサービスを確認できます。",
   },
   id: {
@@ -351,7 +371,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Jelajahi layanan", createAccount: "Buat akun",
     benefitCatalog: "Lihat katalog aktif", benefitDetails: "Periksa detail layanan",
     benefitOrders: "Kelola pesanan di satu tempat", platform: "Platform",
-    currentCatalog: "Katalog saat ini", availability: "Ketersediaan dapat berubah",
+    currentCatalog: "Katalog saat ini", availability: "Ketersediaan dapat berubah", catalogUnavailable: "Katalog langsung sementara tidak tersedia. Silakan coba lagi nanti.",
     clearDetails: "Detail layanan yang jelas", reviewBeforeOrder: "Periksa sebelum memesan",
     termsNotice: "Ketersediaan dan ketentuan layanan ditampilkan di katalog aktif.",
     howCatalogWorks: "Cara kerja katalog", explore: "Jelajahi", review: "Periksa", manage: "Kelola",
@@ -364,6 +384,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "Katalog aktif ditentukan oleh penyedia yang tersinkronisasi dan dapat berubah. Periksa sebelum memesan.",
     outcomesQuestion: "Apakah hasil pengiriman dijamin?",
     outcomesAnswer: "Peringkat atau hasil interaksi tertentu tidak dijamin. Baca deskripsi dan ketentuan penyedia sebelum membeli.",
+    refundQuestion: "Kapan pesanan memenuhi syarat untuk pengembalian dana?",
+    refundAnswer: "Pesanan yang tidak dapat dimulai oleh penyedia akan dikembalikan dananya secara otomatis. Tautan yang salah, privat, atau tidak valid serta pesanan yang dibatalkan pelanggan tidak memenuhi syarat pengembalian dana.",
     metadataDescription: "Jelajahi layanan media sosial {platform} yang tersedia di SMM Shop.",
   },
   tr: {
@@ -372,7 +394,7 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     exploreServices: "Hizmetleri keşfet", createAccount: "Hesap oluştur",
     benefitCatalog: "Aktif kataloğu incele", benefitDetails: "Hizmet ayrıntılarını gözden geçir",
     benefitOrders: "Siparişleri tek yerden yönet", platform: "Platform",
-    currentCatalog: "Güncel katalog", availability: "Uygunluk değişebilir",
+    currentCatalog: "Güncel katalog", availability: "Uygunluk değişebilir", catalogUnavailable: "Canlı katalog geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
     clearDetails: "Açık hizmet bilgileri", reviewBeforeOrder: "Siparişten önce inceleyin",
     termsNotice: "Hizmetlerin uygunluğu ve koşulları canlı katalogda gösterilir.",
     howCatalogWorks: "Katalog nasıl çalışır", explore: "Keşfet", review: "İncele", manage: "Yönet",
@@ -385,6 +407,8 @@ const serviceMessages: Record<Locale, Record<ServicePageKey, string>> = {
     availabilityAnswer: "Aktif katalog senkronize sağlayıcılara bağlıdır ve değişebilir. Sipariş vermeden önce kontrol edin.",
     outcomesQuestion: "Teslimat sonuçları garanti edilir mi?",
     outcomesAnswer: "Belirli sıralama veya etkileşim sonuçları garanti edilmez. Satın almadan önce hizmet açıklamasını ve sağlayıcı koşullarını inceleyin.",
+    refundQuestion: "Sipariş hangi durumlarda iade edilir?",
+    refundAnswer: "Sağlayıcının başlatamadığı siparişler otomatik olarak iade edilir. Yanlış, gizli veya geçersiz bağlantılar ile müşteri tarafından iptal edilen siparişler iade kapsamına girmez.",
     metadataDescription: "SMM Shop'ta bulunan {platform} sosyal medya hizmetlerini keşfedin.",
   },
 };

@@ -18,6 +18,17 @@ export const metadata: Metadata = {
     template: "%s | SMM Panel",
   },
   description: "Manage social media services, orders, wallet, and support from one modern reseller workspace.",
+  openGraph: {
+    type: "website",
+    siteName: "SMM Shop",
+    title: "SMM Panel | Social Growth, Simplified",
+    description: "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SMM Panel | Social Growth, Simplified",
+    description: "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
+  },
 };
 
 export default async function RootLayout({
