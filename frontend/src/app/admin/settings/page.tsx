@@ -181,11 +181,17 @@ export default function SettingsPage() {
           initialSettings={settings.appearance}
         />
       </div>
-      <SeoSettings initialSettings={settings.seo} />
+      <SeoSettings
+        key={JSON.stringify(settings.seo)}
+        initialSettings={settings.seo}
+      />
       <div className="mb-4 px-4 lg:px-0">
         <ActionButton label="Backfill referral codes" endpoint="/api/admin/backfill-referrals" method="POST" confirmMessage="Assign referral codes to users missing them?" />
       </div>
-      <SiteFooterSettings initialSettings={settings.siteFooter} />
+      <SiteFooterSettings
+        key={JSON.stringify(settings.siteFooter)}
+        initialSettings={settings.siteFooter}
+      />
       <DeveloperCreditSettings initialSettings={settings.developerCredit ?? DEFAULT_DEVELOPER_CREDIT} />
       <ApiManagementSettings
         key={JSON.stringify(settings.api)}

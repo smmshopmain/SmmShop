@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { apiJson } from "@/lib/client-api";
 
@@ -23,6 +24,7 @@ export function SeoSettings({ initialSettings }: { initialSettings: SeoSettingsV
   const [settings, setSettings] = useState(initialSettings);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [showGoogleVerification, setShowGoogleVerification] = useState(false);
 
   async function save() {
     setSaving(true);
@@ -76,13 +78,26 @@ export function SeoSettings({ initialSettings }: { initialSettings: SeoSettingsV
         </label>
         <label className="block">
           <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-neutral-600">Google verification content</span>
-          <input
-            value={settings.googleVerification}
-            maxLength={200}
-            onChange={(event) => setSettings({ ...settings, googleVerification: event.target.value })}
-            className="w-full rounded-xl border border-neutral-300 px-3 py-2.5 text-sm"
-            placeholder="Paste only the content value"
-          />
+          <div className="flex overflow-hidden rounded-xl border border-neutral-300 focus-within:ring-2 focus-within:ring-teal-700">
+            <input
+              type={showGoogleVerification ? "text" : "password"}
+              value={settings.googleVerification}
+              maxLength={200}
+              autoComplete="off"
+              onChange={(event) => setSettings({ ...settings, googleVerification: event.target.value })}
+              className="min-w-0 flex-1 px-3 py-2.5 text-sm outline-none"
+              placeholder="Paste only the content value"
+            />
+            <button
+              type="button"
+              onClick={() => setShowGoogleVerification((visible) => !visible)}
+              aria-label={showGoogleVerification ? "Hide Google verification content" : "Show Google verification content"}
+              aria-pressed={showGoogleVerification}
+              className="grid w-11 shrink-0 place-items-center text-neutral-600 hover:bg-neutral-100"
+            >
+              {showGoogleVerification ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+            </button>
+          </div>
           <span className="mt-2 block text-xs text-neutral-500">
             For example, copy the value of content=&quot;...&quot; from the Search Console HTML meta tag.
           </span>
