@@ -10,9 +10,10 @@ import { LanguageProvider } from "@/components/language-provider";
 import { LanguageSelector } from "@/components/language-selector";
 import { SitePopup } from "@/components/site-popup";
 import { defaultLocale, isLocale, localeFromAcceptLanguage } from "@/lib/i18n";
+import { getPublicBrandSettings } from "@/lib/public-branding";
 import "./globals.css";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: {
     default: "SMM Panel | Social Growth, Simplified",
     template: "%s | SMM Panel",
@@ -30,6 +31,30 @@ export const metadata: Metadata = {
     description: "Manage social media services, orders, wallet, and support from one professional reseller workspace.",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  let version = "default";
+  try {
+    const settings = await getPublicBrandSettings();
+    version = settings.brandLogoUrl ? settings.brandLogoUrl.split("/").at(-1)! : "default";
+  } catch (error) {
+    console.error(
+      `Brand icon metadata unavailable: ${error instanceof Error ? error.message : "Unknown settings error."}`,
+    );
+  }
+
+  return {
+    ...baseMetadata,
+    icons: {
+      icon: [
+        { url: `/brand-icon/32/${version}.png`, sizes: "32x32", type: "image/png" },
+        { url: `/brand-icon/192/${version}.png`, sizes: "192x192", type: "image/png" },
+        { url: `/brand-icon/512/${version}.png`, sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: `/brand-icon/180/${version}.png`, sizes: "180x180", type: "image/png" }],
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
