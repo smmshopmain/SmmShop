@@ -118,7 +118,7 @@ export function getServicePlatform(id: string | null | undefined) {
   return SERVICE_PLATFORMS.find((platform) => platform.id === id);
 }
 
-function escapeRegex(value: string) {
+export function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 

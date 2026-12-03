@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { fail, ok } from "@/lib/api";
 import { dbConnect } from "@/lib/db";
 import {
+  escapeRegex,
   getServicePlatform,
   getServicePlatformConditions,
   getServicePlatformFilter,
