@@ -6,6 +6,7 @@ import { serverSeoSettings } from "@/lib/server-api";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://smmshop.vercel.app").replace(/\/+$/, "");
 
 export const dynamic = "force-dynamic";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

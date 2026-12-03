@@ -20,6 +20,8 @@ import { getServicePageMessage } from "@/lib/translations";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://smmshop.vercel.app").replace(/\/+$/, "");
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
     SERVICE_PLATFORMS.map((platform) => ({ locale, slug: platform.id })),
