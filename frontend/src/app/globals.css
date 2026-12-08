@@ -41,6 +41,7 @@ html {
 body {
   user-select: none;
   position: relative;
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 8% 0%, rgb(204 251 241 / 35%), transparent 34rem),
     radial-gradient(ellipse at 100% 12%, rgb(219 234 254 / 28%), transparent 30rem),
